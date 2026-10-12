@@ -99,3 +99,10 @@ body{
    align-items: center;
    gap: 24px;
 }
+
+.feedback-confimation{
+    max-width: 900px;
+    margin: 0 auto;
+    padding:48px 24px;
+    text-align: center;
+}

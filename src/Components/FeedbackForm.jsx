@@ -1,16 +1,25 @@
 import { useState } from "react";
 import "./FeedbackForm.css";
 import logo from "../assets/pantrylogo.png";
+//import axios from "axios";
 
 function FeedbackForm() {
   const [rating, setRating] = useState("");
   const [enjoyedFB, setEnjoyedFB] = useState("");
   const [improveFB, setImproveFB] = useState("");
-  const handleSubmit = (e) => {
+  const [submitted, setSubmitted] = useState(false);
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log({ rating, enjoyedFB, improveFB });
+    try{
+      console.log({rating, enjoyedFB, improveFB});
+      //Add the axios post once the backend is completed, for now keep console.log to test the form submission
+      //await axios.post("/api/feedback", {rating, enjoyedFB, improveFB});
+      setSubmitted(true);
+    }catch (error) {
+      console.error(error);
+    }
   };
-
+  if (submitted) {
   return (
     <main className="feedback">
       <header className="feedback-header">
@@ -23,7 +32,38 @@ function FeedbackForm() {
           </p>
         </div>
       </header>
-
+        <section className="feedback-confimation">
+          <h2>Thank you for your feedback!</h2>
+          <p>Your feedback has been submitted successfully.</p>
+          <button
+            type="button"
+            className="submit-button"
+            onClick={() => {
+              setRating("");
+              setEnjoyedFB("");
+              setImproveFB("");
+              setSubmitted(false);
+              }
+            }
+          >
+            Submit another response
+          </button>
+        </section>
+    </main>
+  );
+}
+return (
+    <main className="feedback">
+      <header className="feedback-header">
+        <img src={logo} alt="School Street Food Pantry Logo" className="feedback-logo" />
+        <div>
+          <h1>Anonymous Feedback Form</h1>
+          <p>
+            We value your feedback. Thank you for taking the time to help us
+            improve!
+          </p>
+        </div>
+      </header>
       <form className="feedback-form" onSubmit={handleSubmit}>
         <fieldset>
           <legend>
@@ -91,7 +131,9 @@ function FeedbackForm() {
           />
         </label>
 
-        <button type="submit" className= "submit-button" >Submit</button>
+        <button type="submit" className="submit-button">
+          Submit
+        </button>
       </form>
     </main>
   );
