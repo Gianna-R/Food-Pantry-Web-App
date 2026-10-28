@@ -19,8 +19,8 @@ const CONTACT_METH = [
 const PASS_REQ = [
   {
     id: "length",
-    label: "Contain at least 10-12 characters",
-    test: (v) => v.length >= 10 && v.length <= 12,
+    label: "Contain 10 characters minimum",
+    test: (v) => v.length >= 10 && v.length <= 64,
   },
 
   {
@@ -31,13 +31,13 @@ const PASS_REQ = [
 
   {
     id: "special",
-    label: 'Contain 1 special character "$!@#"',
-    test: (v) => /[$!@#]/.test(v),
+    label: 'Contain at least 1 special character (e.g. $ ! @ #)',
+    test: (v) => /[^A-Za-z0-9\s]/.test(v),
   },
 
   {
     id: "num",
-    label: "Contain 1 number",
+    label: "Contain at least 1 number",
     test: (v) => /\d/.test(v),
   },
 ];
@@ -66,7 +66,7 @@ function GeneralAccount() {
     }
     if (contactMeth === "phone" && !phoneDigits) {
       newErrors.phone =
-        "Please go back and enter a phone number if you prefer this form of contact.";
+        "Please provide a phone number if you prefer this form of contact.";
     } else if (phoneNum && phoneDigits.length < 10) {
       newErrors.phone = "Please enter a valid phone number";
     }
@@ -116,9 +116,9 @@ function GeneralAccount() {
 };
 
   const header = (
-    <header className="account-header">
+    <header className="signup-header">
       <h1> Sign Up </h1>
-      <p className="account-required-note">
+      <p className="signup-required-note">
         All fields marked with an asterisk(*) are required
       </p>
     </header>
@@ -128,9 +128,9 @@ function GeneralAccount() {
     return (
       <main className="account">
         {header}
-        <section className="account-confirmation">
+        <section className="signup-confirmation">
           <h2>You have been signed up!</h2>
-          <p>Your account has been created successfully and a confirmation has been sent to your email.</p>
+          <p>Your account has been created successfully. A confirmation has been sent to your email.</p>
           <a href="/login" className="submit-button">
             Continue to log in
           </a>
@@ -139,9 +139,9 @@ function GeneralAccount() {
     );
   }
   return (
-    <main className="account">
+    <main className="signup">
       {header}
-      <form className="account-form" onSubmit={handleSubmit} noValidate>
+      <form className="signup-form" onSubmit={handleSubmit} noValidate>
         <fieldset>
           <legend>
             Name<span className="required">*</span>
@@ -257,7 +257,7 @@ function GeneralAccount() {
             <span className="error">{errors.verifyPass}</span>
           )}
         </label>
-        <div id="password-rules" className="password-rules" aria-live="polite">
+        <div id="password-rules" className="password-req" aria-live="polite">
           <p>Password must:</p>
           <ul>
             {PASS_REQ.map((rule) => (
@@ -269,7 +269,7 @@ function GeneralAccount() {
         </div>
 
         {errors.form && <span className="error">{errors.form}</span>}
-        <button type="submit" className="submit-button" disabled={isSubmitting}>
+        <button type="submit" className="createacc-button" disabled={isSubmitting}>
           {isSubmitting ? "Creating Account..." : "Create Account"}
         </button>
       </form>
