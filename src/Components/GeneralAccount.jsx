@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./GeneralAccount.css";
-//import axios from "axios";
+import axios from "axios";
 
 const FIELD_ID = {
   firstName: "firstNameInput",
@@ -99,7 +99,7 @@ function GeneralAccount() {
   try {
     const { [FIELD_ID.password]: _password, ...safeToLog } = payload;
     console.log(safeToLog);
-    //await axios.post("/api/accounts",payload);
+    await axios.post("/api/accounts",payload);
     setSubmitted(true);
   } catch (error) {
     if (error.response?.status === 409) {
