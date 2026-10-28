@@ -130,7 +130,7 @@ function GeneralAccount() {
         {header}
         <section className="account-confirmation">
           <h2>You have been signed up!</h2>
-          <p>Your account has been created successfully.</p>
+          <p>Your account has been created successfully and a confirmation has been sent to your email.</p>
           <a href="/login" className="submit-button">
             Continue to log in
           </a>
