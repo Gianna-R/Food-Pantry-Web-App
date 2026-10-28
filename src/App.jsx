@@ -1,6 +1,7 @@
-import FeedbackForm from './Components/FeedbackForm';
+import GeneralAccount from './Components/GeneralAccount';
 
 function App() {
-  return <FeedbackForm />;
+  return <GeneralAccount />;
 }
- export default App;   
+
+export default App;
