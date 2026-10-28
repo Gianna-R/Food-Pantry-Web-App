@@ -1,0 +1,280 @@
+import { useState } from "react";
+import "./GeneralAccount.css";
+//import axios from "axios";
+
+const FIELD_ID = {
+  firstName: "firstNameInput",
+  lastName: "lastNameInput",
+  email: "emailInput",
+  phone: "phoneNumberInput",
+  contactMethod: "preferredSelection",
+  password: "passwordInput",
+};
+
+const CONTACT_METH = [
+  { value: "email", label: "Email" },
+  { value: "phone", label: "Phone Number" },
+];
+
+const PASS_REQ = [
+  {
+    id: "length",
+    label: "Contain at least 10-12 characters",
+    test: (v) => v.length >= 10 && v.length <= 12,
+  },
+
+  {
+    id: "case",
+    label: "Contain uppercase and lowercase letters",
+    test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v),
+  },
+
+  {
+    id: "special",
+    label: 'Contain 1 special character "$!@#"',
+    test: (v) => /[$!@#]/.test(v),
+  },
+
+  {
+    id: "num",
+    label: "Contain 1 number",
+    test: (v) => /\d/.test(v),
+  },
+];
+
+function GeneralAccount() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNum, setPhoneNum] = useState("");
+  const [contactMeth, setContactMeth] = useState("");
+  const [password, setPassword] = useState("");
+  const [verifyPass, setVerifyPass] = useState("");
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const phoneDigits = phoneNum.replace(/\D/g, "");
+
+  const validate = () => {
+    const newErrors = {};
+    if (!firstName.trim() || !lastName.trim()) {
+      newErrors.name = "Please enter your first and last name.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+    if (contactMeth === "phone" && !phoneDigits) {
+      newErrors.phone =
+        "Please go back and enter a phone number if you prefer this form of contact.";
+    } else if (phoneNum && phoneDigits.length < 10) {
+      newErrors.phone = "Please enter a valid phone number";
+    }
+    if (!PASS_REQ.every((rule) => rule.test(password))) {
+      newErrors.password = "Your password does not meet all requirements.";
+    }
+    if (password !== verifyPass) {
+      newErrors.verifyPass = "Passwords do not match.";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    if (isSubmitting) return;
+  
+
+  const payload = {
+    [FIELD_ID.firstName]: firstName.trim(),
+    [FIELD_ID.lastName]: lastName.trim(),
+    [FIELD_ID.email]: email.trim(),
+    [FIELD_ID.phone]: phoneNum.trim(),
+    [FIELD_ID.contactMethod]: contactMeth,
+    [FIELD_ID.password]: password,
+  };
+
+  setIsSubmitting(true);
+  try {
+    const { [FIELD_ID.password]: _password, ...safeToLog } = payload;
+    console.log(safeToLog);
+    //await axios.post("/api/accounts",payload);
+    setSubmitted(true);
+  } catch (error) {
+    if (error.response?.status === 409) {
+      setErrors({
+        email:
+          "An account with this email already exists. Please try logging in instead.",
+      });
+    } else {
+      setErrors({ form: "Something went wrong. Please try again." });
+    }
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+  const header = (
+    <header className="account-header">
+      <h1> Sign Up </h1>
+      <p className="account-required-note">
+        All fields marked with an asterisk(*) are required
+      </p>
+    </header>
+  );
+
+  if (submitted) {
+    return (
+      <main className="account">
+        {header}
+        <section className="account-confirmation">
+          <h2>You have been signed up!</h2>
+          <p>Your account has been created successfully.</p>
+          <a href="/login" className="submit-button">
+            Continue to log in
+          </a>
+        </section>
+      </main>
+    );
+  }
+  return (
+    <main className="account">
+      {header}
+      <form className="account-form" onSubmit={handleSubmit} noValidate>
+        <fieldset>
+          <legend>
+            Name<span className="required">*</span>
+          </legend>
+          <div className="name-row">
+            <input
+              type="text"
+              id={FIELD_ID.firstName}
+              name={FIELD_ID.firstName}
+              placeholder="First"
+              aria-label="First Name"
+              autoComplete="given-name"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              aria-invalid={!!errors.name}
+            />
+            <input
+              type="text"
+              id={FIELD_ID.lastName}
+              name={FIELD_ID.lastName}
+              placeholder="Last"
+              aria-label="Last Name"
+              autoComplete="family-name"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              aria-invalid={!!errors.name}
+            />
+          </div>
+          {errors.name && <span className="error">{errors.name}</span>}
+        </fieldset>
+        <label className="question">
+          <span>
+            Email<span className="required">*</span>
+          </span>
+          <input
+            type="email"
+            id={FIELD_ID.email}
+            name={FIELD_ID.email}
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={!!errors.email}
+          />
+          {errors.email && <span className="error">{errors.email}</span>}
+        </label>
+
+        <label className="question">
+          <span>
+            Phone
+            {contactMeth === "phone" && <span className="required">*</span>}
+          </span>
+          <input
+            type="tel"
+            id={FIELD_ID.phone}
+            name={FIELD_ID.phone}
+            autoComplete="tel"
+            value={phoneNum}
+            onChange={(e) => setPhoneNum(e.target.value)}
+            aria-invalid={!!errors.phone}
+          />
+          {errors.phone && <span className="error">{errors.phone}</span>}
+        </label>
+
+        <fieldset>
+          <legend>Preferred method of communication</legend>
+          <div className="contact-options">
+            {CONTACT_METH.map((option) => (
+              <label className="question radio" key={option.value}>
+                <input
+                  type="radio"
+                  id={`${FIELD_ID.contactMethod}-${option.value}`}
+                  name={FIELD_ID.contactMethod}
+                  value={option.value}
+                  checked={contactMeth === option.value}
+                  onChange={(e) => setContactMeth(e.target.value)}
+                />
+                {option.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className="question">
+          <span>
+            Password<span className="required">*</span>
+          </span>
+          <input
+            type="password"
+            id={FIELD_ID.password}
+            name={FIELD_ID.password}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            aria-invalid={!!errors.password}
+            aria-describedby="password-rules"
+          />
+          {errors.password && <span className="error">{errors.password}</span>}
+        </label>
+
+        <label className="question">
+          <span>
+            Verify Password<span className="required">*</span>
+          </span>
+          <input
+            type="password"
+            id="verifyPasswordInput"
+            name="verifyPasswordInput"
+            autoComplete="new-password"
+            value={verifyPass}
+            onChange={(e) => setVerifyPass(e.target.value)}
+            aria-invalid={!!errors.verifyPass}
+          />
+          {errors.verifyPass && (
+            <span className="error">{errors.verifyPass}</span>
+          )}
+        </label>
+        <div id="password-rules" className="password-rules" aria-live="polite">
+          <p>Password must:</p>
+          <ul>
+            {PASS_REQ.map((rule) => (
+              <li key={rule.id} className={rule.test(password) ? "met" : ""}>
+                {rule.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {errors.form && <span className="error">{errors.form}</span>}
+        <button type="submit" className="submit-button" disabled={isSubmitting}>
+          {isSubmitting ? "Creating Account..." : "Create Account"}
+        </button>
+      </form>
+    </main>
+  );
+}
+
+export default GeneralAccount;
