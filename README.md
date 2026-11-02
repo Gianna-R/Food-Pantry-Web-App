@@ -23,7 +23,7 @@ If you are developing a production application, we recommend using TypeScript wi
 //How to run the files? 
 
 1. To run the server for the general account page, you need to go into GeneralAccount.jsx
-2. Open a terminal and cd into the folder where the front-end code is held, and run for e.g., Set-Location "C:\Users\jljeff1\IT 363 - Web App\Food-Pantry-Web-App"; npm.cmd run dev to ensure the server is running and the cmd is not blocked by PowerShell.
+2. Open a terminal and cd into the folder where the front-end code is held, and run for e.g., Set-Location "C:\Users\jljeff1\IT 363 - Web App\Food-Pantry-Web-App"; npm.cmd run dev (but the path would be where you saved the src folder).
 3. Within the terminal window, to ensure the front-end server is running, it should return something along the lines of "vite v8.3.1 ready".
 4. Click the localhost link (it may be running on port 5173), and the SignUp form should display.
 
