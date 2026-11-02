@@ -61,32 +61,34 @@ The following steps will provide instruction on how to set up a coding environme
    !.env.example   
    ```
 
-
 ---
 
-## Helpful Commands
-
-- Enter a folder in the terminal.
+## Helpful Information
+### Commands
+1. Enter a folder in the terminal.
 
    ```powershell
    cd .\folder-name
    ```
 
-- Open Ubuntu from PowerShell.
+2. Open Ubuntu from PowerShell.
 
    ```powershell
    wsl -d Ubuntu
    ```
 
-- Start the backend.
+3. Start the backend.
 
    ```powershell
    node --env-file=.env index.js
    ```
 
-- Check for JavaScript errors without starting the server or involving the database.
+4. Check for JavaScript errors without starting the server or involving the database.
    ```powershell
    node --check filename
    ```
 
- ---
+ ### Documentation
+Supabase Documentation: [Supabase JavaScript Client Library](https://supabase.com/docs/reference/javascript/introduction "Supabase JavaScript Client Library")
+
+---

@@ -35,11 +35,25 @@ app.post("/api/accounts", async (req, res) => {
     // display the received values (besides password) in the terminal
     console.log("General account data received:", firstName, lastName, email, phoneNumber, preferredSelection);
 
-    // send the email and password to Supabase and wait for a response
+    // send the account information to Supabase auth.users table and wait for a response
     const result = await supabase.auth.signUp({
+           //send email to be stored and password to be hashed and stored
            email: email,
-           password: password 
+           password: password,
+           //send additional user metadata to be stored in a raw_user_meta_data field
+           options: {
+               data: {
+                   first_name: firstName,
+                   last_name: lastName,
+                   phone_number: phoneNumber,
+                   preferred_selection: preferredSelection
+               }
+           }
         })
+
+    // Added a query in Supabase called, "Create General User Function and Trigger" which Creates a function and a 
+    // trigger that automatically add a profile to the General Users table whenever a new user is inserted into the 
+    // auth.users table during signup.
 
     // check if there was an error when creating the account
     if (result.error) {
