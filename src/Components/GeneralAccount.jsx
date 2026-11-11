@@ -10,7 +10,7 @@ const FIELD_ID = {
   contactMethod: "preferredSelection",
   password: "passwordInput",
 };
-
+//Constant variable for the contact methods the user can choose from 
 const CONTACT_METH = [
   { value: "email", label: "Email" },
   { value: "phone", label: "Phone Number" },
@@ -43,6 +43,7 @@ const PASS_REQ = [
 ];
 
 function GeneralAccount() {
+  //Constant declared variables for the information we are collecting for the signup form.
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -53,26 +54,35 @@ function GeneralAccount() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  
+     //Costant declared variable for the phone number digits we are collecting utilizing regex.
   const phoneDigits = phoneNum.replace(/\D/g, "");
-
+ 
   const validate = () => {
     const newErrors = {};
+     //Validating if a user inputs a first and last name, if the user did not input a first and last name an error is thrown.
     if (!firstName.trim() || !lastName.trim()) {
       newErrors.name = "Please enter your first and last name.";
     }
+     //Validating the email input to ensure that inputing an email with a "@" symbol.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = "Please enter a valid email address.";
     }
+     //If a user decides to have phone number as a preference of contact method, this checks that the customer 
+     // inputs a phone number before they create a account since they chose phone number as a contact method.
     if (contactMeth === "phone" && !phoneDigits) {
       newErrors.phone =
         "Please provide a phone number if you prefer this form of contact.";
+     //This validates if the phoneNum (the variable for the phone number field) is 10 numbers long (e.g. 6305678901).
     } else if (phoneNum && phoneDigits.length < 10) {
       newErrors.phone = "Please enter a valid phone number";
     }
+    //This validates that if the password does not meet all requirements, an error would be thrown 
+    //stating the password needs to have all requirements.
     if (!PASS_REQ.every((rule) => rule.test(password))) {
       newErrors.password = "Your password does not meet all requirements.";
     }
+    //Validating that the password (variable: password) matches the password in the verify password field (verifyPass).
     if (password !== verifyPass) {
       newErrors.verifyPass = "Passwords do not match.";
     }
