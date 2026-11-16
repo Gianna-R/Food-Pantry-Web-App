@@ -15,26 +15,29 @@ const CONTACT_METH = [
   { value: "email", label: "Email" },
   { value: "phone", label: "Phone Number" },
 ];
-
+//Constant variable (PASS_REQ) that holds the password requirments lable and validates that 
+// the users password is 10 characters minimum.
 const PASS_REQ = [
   {
     id: "length",
     label: "Contain 10 characters minimum",
     test: (v) => v.length >= 10 && v.length <= 64,
   },
-
+//Validates that the password contains uppercase and lowercase letters utilizing regex for validation.
   {
     id: "case",
     label: "Contain uppercase and lowercase letters",
     test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v),
   },
 
+//Validates that the password containsat least one special character utilizing regex for validation.
   {
     id: "special",
     label: 'Contain at least 1 special character (e.g. $ ! @ #)',
     test: (v) => /[^A-Za-z0-9\s]/.test(v),
   },
 
+//Validates that the password contains at least one number utilizing regex for validation.
   {
     id: "num",
     label: "Contain at least 1 number",
@@ -42,8 +45,8 @@ const PASS_REQ = [
   },
 ];
 
+//Constant declared variables for the information we are collecting for the signup form.
 function GeneralAccount() {
-  //Constant declared variables for the information we are collecting for the signup form.
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -55,7 +58,7 @@ function GeneralAccount() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-     //Costant declared variable for the phone number digits we are collecting utilizing regex.
+//Costant declared variable for the phone number digits we are collecting utilizing regex.
   const phoneDigits = phoneNum.replace(/\D/g, "");
  
   const validate = () => {
@@ -82,7 +85,8 @@ function GeneralAccount() {
     if (!PASS_REQ.every((rule) => rule.test(password))) {
       newErrors.password = "Your password does not meet all requirements.";
     }
-    //Validating that the password (variable: password) matches the password in the verify password field (verifyPass).
+    //Validating that the password (variable: password) matches the password in the verify password field (verifyPass)
+    // If the passwords do not match then the user needs to re-input the password in the verify password field so they match.
     if (password !== verifyPass) {
       newErrors.verifyPass = "Passwords do not match.";
     }
