@@ -118,8 +118,7 @@ function GeneralAccount() {
   } catch (error) {
     if (error.response?.status === 409) {
       setErrors({
-        email:
-          "An account with this email already exists. Please try logging in instead.",
+        email: "An account with this email already exists. Please try logging in instead.",
       });
     } else {
       setErrors({ form: "Something went wrong. Please try again." });
