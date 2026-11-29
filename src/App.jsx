@@ -1,8 +1,8 @@
-//import GeneralAccount from './Components/GeneralAccount';
+import GeneralAccount from './Components/GeneralAccount';
 import VolunteerForm from './Components/VolunteerForm';
 
 function App() {
-  //return <GeneralAccount />;
+  return <GeneralAccount />;
   return <VolunteerForm />;
 }
 
