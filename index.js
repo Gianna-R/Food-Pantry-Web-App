@@ -22,6 +22,34 @@ const port = 3000;
 //Prepare express to read the general account data from the front end
 app.use(express.json());
 
+// A function to validate first and last name inputs
+function validateName(value, fieldLabel){
+    // check that value is a string
+    if (typeof value !== "string"){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must be a string.`};
+    }
+
+    // trim whitespace
+    value = value.trim();
+
+    // check that value has between 1 and 25 characters
+    if (value.length > 25 || value.length === 0){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must be between 1 and 25 characters.`};
+    }
+
+    // check that value has only uppercase or lowercase letters
+    const nameRegEx = /^[a-zA-Z]+$/;
+    if (!nameRegEx.test(value)){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must contain only uppercase or lowercase letters.`};
+    }
+
+    //return trimmed value if it passes all validation checks
+    return {value: value};
+}
+
 // A Route that waits to receive the general account data in req body
 app.post("/api/accounts", async (req, res) => {
 
@@ -57,6 +85,23 @@ app.post("/api/accounts", async (req, res) => {
     let phoneNumber = req.body.phoneNumberInput;
     let preferredSelection = req.body.preferredSelection;
     const password = req.body.passwordInput;
+
+    //Validate first and last name inputs using function validateName
+    // call the function on name variables and store result in result variables
+    const firstNameResult = validateName(firstName, "First Name");
+    const lastNameResult = validateName(lastName, "Last Name");
+
+    // check if the result variables have an error, send error message to frontend if found
+    if (firstNameResult.error){
+        return res.status(400).send(firstNameResult.error);
+    }
+    if (lastNameResult.error){
+        return res.status(400).send(lastNameResult.error);
+    }
+
+    // if result variables don't have an error, save the value in result variable to original name variables
+    firstName = firstNameResult.value;
+    lastName = lastNameResult.value;
 
     // Send the received values (besides password) in the terminal
     console.log("General account data received:", firstName, lastName, email, phoneNumber, preferredSelection);
