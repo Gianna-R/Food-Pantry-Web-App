@@ -3,7 +3,8 @@
   --vf-control: #c5c5c5;
   --vf-ink: #000;
   --vf-title: #1e1e1e;
-  --vf-error: #b3261e box-sizing: border-box;
+  --vf-error: #b3261e; 
+  box-sizing: border-box;
   width: 100%;
   max-width: 576px;
   min-height: 738px;
@@ -49,7 +50,7 @@
 }
 .volunteer_text_scroll p {
   margin: 0;
-  line-height: mormal;
+  line-height: normal;
   text-align: center;
 }
 .volunteer_agree {
@@ -64,7 +65,7 @@
   width: 16px;
   height: 15px;
   margin: 0;
-  background: var(--vf-bg);
+  background: var(--vf-control);
   cursor: pointer;
 }
 .volunteer_agree input:checked {
@@ -83,12 +84,12 @@
   padding: 0 2px;
   border: 0;
   border-radius: 0;
-  background: var(--vf-bg);
+  background: var(--vf-control);
   color: #000;
   font: inherit;
 }
 .volunteer_name::placeholder {
-  color: #fff;
+  color: #444;
   opacity: 1;
 }
 
@@ -105,19 +106,20 @@
   cursor: pointer;
 }
 .volunteer_submit:disabled {
-  opacity: 0.6;
+  opacity: .6;
   cursor: progress;
 }
 .volunteer_error {
   margin: -6px 0 0;
-  color: var(--vf-error);
-  font-size: 10px;
+  color: #b3261e;
+  font-size: 11px;
+  font-weight: 600;
 }
 .volunteer_name[aria-invalid="true"],
 .volunteer_agree input[aria-invalid="true"] {
   outline: 1px solid var(--vf-error);
 }
-.volunteer-form:focus-visible {
+.volunteer-form :focus-visible {
   outline: 2px solid #1d4ed8;
   outline-offset: 2px;
 }
