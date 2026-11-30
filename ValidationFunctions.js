@@ -1,0 +1,93 @@
+// All of the functions that validate user input
+
+// Validate first and last name inputs
+function validateName(value, fieldLabel){
+    // check that value is a string
+    if (typeof value !== "string"){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must be a string.`};
+    }
+
+    // trim whitespace
+    value = value.trim();
+
+    // check that value has between 1 and 25 characters
+    if (value.length > 25 || value.length === 0){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must be between 1 and 25 characters.`};
+    }
+
+    // check that value has only uppercase or lowercase letters
+    const nameRegEx = /^[a-zA-Z]+$/;
+    if (!nameRegEx.test(value)){
+        // stop and return error object with field label and message
+        return {error: `${fieldLabel} must contain only uppercase or lowercase letters.`};
+    }
+
+    //return trimmed value if it passes all validation checks
+    return {value: value};
+}
+
+// Validate preferred selection and phone number inputs
+function validateContact(preferredSelection, phoneNumber){
+
+    // set empty preference to ""
+    if ( preferredSelection === null || preferredSelection === undefined){
+        preferredSelection = "";
+    }
+
+    // check for a valid preferred selection value
+    if (preferredSelection !== "" && preferredSelection !== "email" && preferredSelection !== "phone"){
+        // stop and return error object with field label and message
+        return {error: "Preferred contact selection must be either blank, 'email', or 'phone'."};  
+    }
+
+    // set empty phone number to ""
+    if ( phoneNumber === null || phoneNumber === undefined){
+        phoneNumber = "";
+    }
+
+    // check that phone number is a string
+    if (typeof phoneNumber !== "string"){
+        // stop and return error object with field label and message
+        return {error: "Phone number must be a string."};
+    }
+
+    // trim whitespace
+    phoneNumber = phoneNumber.trim();   
+
+    // if preferred selection is phone and phone number is blank
+    if (preferredSelection === "phone" && phoneNumber.length === 0){
+        // stop and return error object with field label and message
+        return {error: "Phone number is required if preferred contact selection is 'phone'."};
+    }
+
+    // if phone number is not blank, validate it
+    if (phoneNumber !== ""){
+
+        // check that phone number is only digits
+        const phoneRegEx = /^\d+$/;
+        if (!phoneRegEx.test(phoneNumber)){
+        // stop and return error object with field label and message
+        return {error: "Phone number must contain only digits."};
+        }
+
+        // check that phone number has exactly 10 digits
+        if (phoneNumber.length !== 10){
+        // stop and return error object with field label and message
+        return {error: "Phone number must contain exactly 10 digits."};
+        }
+    }
+
+    //return trimmed value if it passes all validation checks
+    return {
+        preferredSelection: preferredSelection,
+        phoneNumber: phoneNumber
+    };
+}
+
+// Export the functions from this file
+module.exports = {
+    validateName,
+    validateContact
+}
