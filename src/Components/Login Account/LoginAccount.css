@@ -14,7 +14,7 @@
   background: var(--lg-bg);
   color: var(--lg-ink);
   border: 1px solid var(--lg-border);
-  font-family: "inter", system-ui, sans-serif;
+  font-family:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 18px;
 }
 .login *,
@@ -104,8 +104,8 @@
 .login .login_error {
   margin: 6px 0 0;
   color: var(--lg-error);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 .login_input[aria-invalid="true"] {
   outline: 1px solid var(--lg-error);
