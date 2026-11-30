@@ -103,6 +103,73 @@ app.post("/api/accounts", async (req, res) => {
     firstName = firstNameResult.value;
     lastName = lastNameResult.value;
 
+    //Validate email input
+    // check if email is a string
+    if (typeof email !== "string"){
+        // send error message to terminal
+        console.log("Email type is not a string.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // trim whitespace
+    email = email.trim();
+    // check if email has between 1 and 100 characters
+    if (email.length > 100 || email.length === 0){
+        // send error message to terminal
+        console.log("Email length is not between 1 and 100 characters.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // check if email is in a valid format
+    const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegEx.test(email)){
+        // send error message to terminal
+        console.log("Invalid email address format.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+
+    //Validate password input
+    // check if password is a string
+    if (typeof password !== "string"){
+        // send error message to terminal
+        console.log("Password type is not a string.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // check if password is between 10 and 64 characters
+    if (password.length < 10 || password.length > 64){
+        // send error message to terminal
+        console.log("Password length is not between 10 and 64 characters.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // check if password has at least one uppercase and one lowercase letter
+    const pUpCaseRegEx = /[A-Z]/;
+    const pLowCaseRegEx = /[a-z]/;
+    if (!pUpCaseRegEx.test(password) || !pLowCaseRegEx.test(password)){
+        // send error message to terminal
+        console.log("Password does not contain at least one uppercase and one lowercase letter.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // check if password has at least one special character
+    const pSpecialCharRegEx = /[^A-Za-z0-9\s]/;
+    if (!pSpecialCharRegEx.test(password)){
+        // send error message to terminal
+        console.log("Password does not contain at least one special character.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+    // check if password has at least one number
+    const pNumRegEx = /\d/;
+    if (!pNumRegEx.test(password)){
+        // send error message to terminal
+        console.log("Password does not contain at least one number.");
+        // exit request handler and send error message to frontend
+        return res.status(400).send("Unable to create account.");
+    }
+
     // Send the received values (besides password) in the terminal
     console.log("General account data received:", firstName, lastName, email, phoneNumber, preferredSelection);
 
