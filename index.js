@@ -1,22 +1,12 @@
 // Express Server with Supabase Integration
 
-//Load packages
-    // Supabase package
-const supabaseLibrary = require("@supabase/supabase-js");
-    // Express package
+// Express package
 const express = require("express");
 
 // Import validation functions from ValidationFunctions.js
 const { validateName, validateContact } = require("./ValidationFunctions.js");
-
-//Create a Supabase client
-    // create an object with methods for actions on the database
-const supabase = supabaseLibrary.createClient(
-    // read the Supabase URL from .env file and tells the client where to send requests
-    process.env.SUPABASE_URL,
-    // read the Supabase API key from .env file and identifies the apps access to Supabase
-    process.env.SUPABASE_PUBLISHABLE_KEY
-);
+// Import Supabase client from SupabaseClient.js
+const supabase = require("./SupabaseClient.js");
 
 //Create application using express
 const app = express();
