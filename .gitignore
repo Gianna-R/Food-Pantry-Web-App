@@ -1,0 +1,8 @@
+# Ignore installed dependencies
+node_modules/
+# Ignore environment files
+.env
+.env.*
+!.env.example
+# Ignore code workspace files
+*.code-workspace
