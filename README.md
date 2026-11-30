@@ -27,3 +27,25 @@ If you are developing a production application, we recommend using TypeScript wi
 3. Within the terminal window, to ensure the front-end server is running, it should return something along the lines of "vite v8.3.1 ready".
 4. Click the localhost link (it may be running on port 5173), and the SignUp form should display.
 
+Versions of Software
+*NTS - to find version, run command node -v 
+Node.js version: v24.22.3
+
+*NTS - to find version, run command npm list express
+Express version: v5.3.0
+
+*NTS - to find version, run command npx.cmd vite --version
+Vite version: v8.4.0
+
+*NTS - to find version, run command npm.cmd list axios
+axios version: v1.21.1
+
+*NTS - to find version, run command npm.cmd list @supabase/supabase-js
+supabase version: v2.120.0
+supabase version cli: v3.4.0
+
+
+
+
+
+
