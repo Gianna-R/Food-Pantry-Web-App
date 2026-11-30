@@ -6,6 +6,9 @@ const supabaseLibrary = require("@supabase/supabase-js");
     // Express package
 const express = require("express");
 
+// Import validation functions from ValidationFunctions.js
+const { validateName, validateContact } = require("./ValidationFunctions.js");
+
 //Create a Supabase client
     // create an object with methods for actions on the database
 const supabase = supabaseLibrary.createClient(
@@ -21,34 +24,6 @@ const app = express();
 const port = 3000;
 //Prepare express to read the general account data from the front end
 app.use(express.json());
-
-// A function to validate first and last name inputs
-function validateName(value, fieldLabel){
-    // check that value is a string
-    if (typeof value !== "string"){
-        // stop and return error object with field label and message
-        return {error: `${fieldLabel} must be a string.`};
-    }
-
-    // trim whitespace
-    value = value.trim();
-
-    // check that value has between 1 and 25 characters
-    if (value.length > 25 || value.length === 0){
-        // stop and return error object with field label and message
-        return {error: `${fieldLabel} must be between 1 and 25 characters.`};
-    }
-
-    // check that value has only uppercase or lowercase letters
-    const nameRegEx = /^[a-zA-Z]+$/;
-    if (!nameRegEx.test(value)){
-        // stop and return error object with field label and message
-        return {error: `${fieldLabel} must contain only uppercase or lowercase letters.`};
-    }
-
-    //return trimmed value if it passes all validation checks
-    return {value: value};
-}
 
 // A Route that waits to receive the general account data in req body
 app.post("/api/accounts", async (req, res) => {
@@ -90,7 +65,6 @@ app.post("/api/accounts", async (req, res) => {
     // call the function on name variables and store result in result variables
     const firstNameResult = validateName(firstName, "First Name");
     const lastNameResult = validateName(lastName, "Last Name");
-
     // check if the result variables have an error, send error message to frontend if found
     if (firstNameResult.error){
         return res.status(400).send(firstNameResult.error);
@@ -98,10 +72,20 @@ app.post("/api/accounts", async (req, res) => {
     if (lastNameResult.error){
         return res.status(400).send(lastNameResult.error);
     }
-
     // if result variables don't have an error, save the value in result variable to original name variables
     firstName = firstNameResult.value;
     lastName = lastNameResult.value;
+
+    //Validate preferred selection and phone number inputs using function validateContact
+    // call the function on preferred selection and phone number variables and store result in contactResult variable
+    const contactResult = validateContact(preferredSelection, phoneNumber);
+    // check if the result variable has an error, send error message to frontend if found
+    if (contactResult.error){
+        return res.status(400).send(contactResult.error);
+    }
+    // if result variable doesn't have an error, save the value in result variable to original phone number variable
+    phoneNumber = contactResult.phoneNumber;
+    preferredSelection = contactResult.preferredSelection;
 
     //Validate email input
     // check if email is a string
