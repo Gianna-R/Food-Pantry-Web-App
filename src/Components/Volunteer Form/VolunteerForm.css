@@ -14,6 +14,7 @@
   background: var(--vf-bg);
   color: var(--vf-ink);
   font-family: "Inter", system-ui, sans-serif;
+  border: 1px solid #dcdcdc;
   font-size: 10px;
 }
 .volunteer-form *,
@@ -113,7 +114,7 @@
   margin: -6px 0 0;
   color: #b3261e;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .volunteer_name[aria-invalid="true"],
 .volunteer_agree input[aria-invalid="true"] {
