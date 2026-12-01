@@ -1,7 +1,7 @@
 // Verifies Supabase authentication before allowing access to protected routes
 
 // Import Supabase client from SupabaseClient.js
-const supabase = require("./SupabaseClient");
+const { supabase } = require("./SupabaseClient");
 
 // Function to authenticate user
 async function authenticateUser(req, res, next) {
@@ -52,6 +52,8 @@ async function authenticateUser(req, res, next) {
 
     // If the token if valid and user exists, save the verified user in req.user
     req.user = result.data.user;
+    // make the  token available to protected route handlers (volunteer account creation)
+    req.accessToken = token;
 
     // catch any unexpected errors during the authentication process
     } catch (error) {

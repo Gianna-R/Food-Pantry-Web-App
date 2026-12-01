@@ -1,6 +1,6 @@
 // All of the functions that validate user input
 
-// Validate first and last name inputs
+// Validate first and last name inputs - returns validation results
 function validateName(value, fieldLabel){
     // check that value is a string
     if (typeof value !== "string"){
@@ -28,7 +28,7 @@ function validateName(value, fieldLabel){
     return {value: value};
 }
 
-// Validate preferred selection and phone number inputs
+// Validate preferred selection and phone number inputs - returns validation results
 function validateContact(preferredSelection, phoneNumber){
 
     // set empty preference to ""
@@ -86,8 +86,42 @@ function validateContact(preferredSelection, phoneNumber){
     };
 }
 
+//Validate request body - middleware (sends error or calls next())
+function validateRequestBody(req, res, next){
+
+    // check if req body exists
+    if (req.body === undefined){
+        // send error to terminal
+        console.log("req body for general account doesn't exist");
+        // exit request handler and send bad req message to frontend
+        return res.status(400).send("Unable to create account");
+    }
+
+    // check if req body is an object
+    if (typeof req.body !== "object" || req.body === null){
+        // send error message to terminal
+        console.log("req body for general account is not an object");
+        // exit request handler and send bad req message to frontend
+        return res.status(400).send("Unable to create account");
+    }
+
+    // check if req body is not an array
+    if (Array.isArray(req.body)){
+        // send error message to terminal
+        console.log("req body for general account is an array");
+        // exit request handler and send bad req message to frontend
+        return res.status(400).send("Unable to create account");
+    }
+
+    // if req body passes checks, continue
+    next();
+
+}
+
+
 // Export the functions from this file
 module.exports = {
     validateName,
-    validateContact
+    validateContact,
+    validateRequestBody
 }

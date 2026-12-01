@@ -1,17 +1,36 @@
-// Backend Supabase Client
+// Creates Supabase clients for backend authentication and database requests.
 
-//Load packages
-    // Supabase package
-const supabaseLibrary = require("@supabase/supabase-js");
+const { createClient } = require("@supabase/supabase-js");
 
-//Create a Supabase client
-    // create an object with methods for actions on the database
-const supabase = supabaseLibrary.createClient(
-    // read the Supabase URL from .env file and tells the client where to send requests
+// backend authentication settings to disable session storage, automatic token refresh, and login detection from URLs.
+const authOptions = {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false
+};
+
+// client used for signup and explicit token verification.
+const supabase = createClient(
     process.env.SUPABASE_URL,
-    // read the Supabase API key from .env file and identifies the apps access to Supabase
-    process.env.SUPABASE_PUBLISHABLE_KEY
+    process.env.SUPABASE_PUBLISHABLE_KEY,
+    { auth: authOptions }
 );
 
-// export client to be used in other files
-module.exports = supabase;
+// a function to create a different database client using the current user's verified token.
+function createUserClient(accessToken) {
+    return createClient(
+        process.env.SUPABASE_URL,
+        process.env.SUPABASE_PUBLISHABLE_KEY,
+        {
+            auth: authOptions,
+            global: {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`
+                }
+            }
+        }
+    );
+}
+
+// export the shared client and the client-creation function so they can be used in other files.
+module.exports = { supabase, createUserClient };

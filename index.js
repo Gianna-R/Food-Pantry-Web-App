@@ -4,9 +4,11 @@
 const express = require("express");
 
 // Import validation functions from ValidationFunctions.js
-const { validateName, validateContact } = require("./ValidationFunctions.js");
+const { validateName, validateContact, validateRequestBody } = require("./ValidationFunctions.js");
 // Import Supabase client from SupabaseClient.js
-const supabase = require("./SupabaseClient.js");
+const { supabase } = require("./SupabaseClient");
+// Import volunteer account route from VolunteerAccounts.js
+const volunteerRoutes = require("./VolunteerAccounts");
 
 //Create application using express
 const app = express();
@@ -14,34 +16,11 @@ const app = express();
 const port = 3000;
 //Prepare express to read the general account data from the front end
 app.use(express.json());
+// Use the volunteer account route for any requests to /volunteer
+app.use(volunteerRoutes);
 
-// A Route that waits to receive the general account data in req body
-app.post("/api/accounts", async (req, res) => {
-
-    //Request Validation
-    // check if req body exists
-    if (req.body === undefined){
-        // send error to terminal
-        console.log("req body for general account doesn't exist");
-        // exit request handler and send bad req message to frontend
-        return res.status(400).send("Unable to create account");
-    }
-
-    // check if req body is an object
-    if (typeof req.body !== "object" || req.body === null){
-        // send error message to terminal
-        console.log("req body for general account is not an object");
-        // exit request handler and send bad req message to frontend
-        return res.status(400).send("Unable to create account");
-    }
-
-    // check if req body is not an array
-    if (Array.isArray(req.body)){
-        // send error message to terminal
-        console.log("req body for general account is an array");
-        // exit request handler and send bad req message to frontend
-        return res.status(400).send("Unable to create account");
-    }
+// A route that waits to receive the general account data in req body and validates req body
+app.post("/api/accounts", validateRequestBody, async (req, res) => {
 
     // Variables to hold data received from the frontend
     let firstName = req.body.firstNameInput;
