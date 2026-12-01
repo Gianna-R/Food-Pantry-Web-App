@@ -1,0 +1,119 @@
+.volunteercentral{
+    --vh-bg: #f5f5f5;
+    --vh-control: #c5c5c5;
+    --vh-ink: #1d1d1f;
+    --vh-border: #dcdcdc;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    min-height: 480px;
+    margin: 32px auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--vh-bg);
+    border: 1px solid var(--vh-border);
+    color: var(--vh-ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.volunteercentral *,
+.volunteercentral *::before,
+.volunteercentral *::after{
+    box-sizing: border-box;
+}
+.volunteercentral_header,
+.volunteercentral_footer{
+    padding: 10px 0;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+.volunteercentral_header{
+    border-bottom: 1px solid #000;
+}
+.volunteercentral_footer{
+    border-top: 1px solid #000;
+}
+.volunteercentral_body{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px 48px;
+}
+.volunteercentral_user{
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+.volunteercentral_name{
+    font-size: 16px;
+}
+.volunteercentral_user:hover .volunteercentral_name{
+    text-decoration: underline;
+}
+.volunteercentral_list{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 48px;
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.volunteercentral_card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: inherit;
+    text-decoration: none;
+}
+.volunteercentral_circle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--vh-control);
+    transition: background 0.15s ease;
+}
+.volunteercentral_card:hover .volunteercentral_circle{
+    background: #b3b3b3;
+}
+.volunteercentral_circle svg,
+.volunteercentral_user svg{
+    display: block;
+    flex: none;
+}
+.volunteercentral_label{
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+.volunteercentral :focus-visible{
+    outline: 3px solid #1d1d1f;
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+@media(prefers-reduced-motion: reduce){
+    .voulnteercentral_circle{
+        transition: none;
+    }
+}
+@media (max-width: 560px){
+    .volunteercentral{
+        margin: 0 auto;
+    }
+    .volunteercentral_list{
+        gap: 32px;
+        margin-top: 40px;
+    }
+    .volunteercentral_circle{
+        width: 120px;
+        height: 12px;
+    }
+}
