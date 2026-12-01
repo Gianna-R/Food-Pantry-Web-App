@@ -10,12 +10,12 @@ const FIELD_ID = {
   contactMethod: "preferredSelection",
   password: "passwordInput",
 };
-//Constant variable for the contact methods the user can choose from 
+//Constant variable for the contact methods the user can choose from
 const CONTACT_METH = [
   { value: "email", label: "Email" },
   { value: "phone", label: "Phone Number" },
 ];
-//Constant variable (PASS_REQ) that holds the password requirments lable and validates that 
+//Constant variable (PASS_REQ) that holds the password requirments lable and validates that
 // the users password is 10 characters minimum.
 const PASS_REQ = [
   {
@@ -23,21 +23,21 @@ const PASS_REQ = [
     label: "Contain 10 characters minimum",
     test: (v) => v.length >= 10 && v.length <= 64,
   },
-//Validates that the password contains uppercase and lowercase letters utilizing regex for validation.
+  //Validates that the password contains uppercase and lowercase letters utilizing regex for validation.
   {
     id: "case",
     label: "Contain uppercase and lowercase letters",
     test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v),
   },
 
-//Validates that the password containsat least one special character utilizing regex for validation.
+  //Validates that the password containsat least one special character utilizing regex for validation.
   {
     id: "special",
-    label: 'Contain at least 1 special character (e.g. $ ! @ #)',
+    label: "Contain at least 1 special character (e.g. $ ! @ #)",
     test: (v) => /[^A-Za-z0-9\s]/.test(v),
   },
 
-//Validates that the password contains at least one number utilizing regex for validation.
+  //Validates that the password contains at least one number utilizing regex for validation.
   {
     id: "num",
     label: "Contain at least 1 number",
@@ -57,30 +57,30 @@ function GeneralAccount() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
-//Costant declared variable for the phone number digits we are collecting utilizing regex.
+
+  //Costant declared variable for the phone number digits we are collecting utilizing regex.
   const phoneDigits = phoneNum.replace(/\D/g, "");
- 
+
   const validate = () => {
     const newErrors = {};
-     //Validating if a user inputs a first and last name, if the user did not input a first and last name an error is thrown.
+    //Validating if a user inputs a first and last name, if the user did not input a first and last name an error is thrown.
     if (!firstName.trim() || !lastName.trim()) {
       newErrors.name = "Please enter your first and last name.";
     }
-     //Validating the email input to ensure that inputing an email with a "@" symbol.
+    //Validating the email input to ensure that inputing an email with a "@" and "." symbol.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = "Please enter a valid email address.";
     }
-     //If a user decides to have phone number as a preference of contact method, this checks that the customer 
-     // inputs a phone number before they create a account since they chose phone number as a contact method.
+    //If a user decides to have phone number as a preference of contact method, this checks that the customer
+    // inputs a phone number before they create a account since they chose phone number as a contact method.
     if (contactMeth === "phone" && !phoneDigits) {
       newErrors.phone =
         "Please provide a phone number if you prefer this form of contact.";
-     //This validates if the phoneNum (the variable for the phone number field) is 10 numbers long (e.g. 6305678901).
+      //This validates if the phoneNum (the variable for the phone number field) is 10 numbers long (e.g. 6305678901).
     } else if (phoneNum && phoneDigits.length < 10) {
       newErrors.phone = "Please enter a valid phone number";
     }
-    //This validates that if the password does not meet all requirements, an error would be thrown 
+    //This validates that if the password does not meet all requirements, an error would be thrown
     //stating the password needs to have all requirements.
     if (!PASS_REQ.every((rule) => rule.test(password))) {
       newErrors.password = "Your password does not meet all requirements.";
@@ -98,35 +98,56 @@ function GeneralAccount() {
     e.preventDefault();
     if (!validate()) return;
     if (isSubmitting) return;
-  
 
-  const payload = {
-    [FIELD_ID.firstName]: firstName.trim(),
-    [FIELD_ID.lastName]: lastName.trim(),
-    [FIELD_ID.email]: email.trim(),
-    [FIELD_ID.phone]: phoneNum.trim(),
-    [FIELD_ID.contactMethod]: contactMeth,
-    [FIELD_ID.password]: password,
-  };
+    const payload = {
+      [FIELD_ID.firstName]: firstName.trim(),
+      [FIELD_ID.lastName]: lastName.trim(),
+      [FIELD_ID.email]: email.trim(),
+      [FIELD_ID.phone]: phoneNum.trim(),
+      [FIELD_ID.contactMethod]: contactMeth,
+      [FIELD_ID.password]: password,
+    };
 
-  setIsSubmitting(true);
-  try {
-    const { [FIELD_ID.password]: _password, ...safeToLog } = payload;
-    console.log(safeToLog);
-    await axios.post("/api/accounts",payload);
-    setSubmitted(true);
-  } catch (error) {
-    if (error.response?.status === 409) {
-      setErrors({
-        email: "An account with this email already exists. Please try logging in instead.",
-      });
-    } else {
-      setErrors({ form: "Something went wrong. Please try again." });
+    setIsSubmitting(true);
+    try {
+      const { [FIELD_ID.password]: _password, ...safeToLog } = payload;
+      console.log(safeToLog);
+      await axios.post("/api/accounts", payload);
+      setSubmitted(true);
+    } catch (error) {
+      //Gianna's Provided Code - Reads the backends HTTP status message and saves
+      //them in variables
+      const status = error.response?.status;
+      const message = error.response?.data;
+
+      if (
+        (status === 400 || status === 409) &&
+        typeof message === "string" &&
+        message.trim()
+      ) {
+        setErrors({ form: message });
+      } //Gianna Provided Code - if the error is not a 400, 409, or if
+      //if the message is not a string set a generic error message
+      else {
+        setErrors({
+          form: "Unable to create account. Please try again.",
+        });
+      }
+    } finally {
+      //if (error.response?.status === 409) {
+      //setErrors({
+      //email: "An account with this email already exists. Please try logging in instead.",
+      //});
+      //} else {
+      //setErrors({ form: "Something went wrong. Please try again." });
+      //}
+      //} finally {
+      //setIsSubmitting(false);
+
+      //Gianna's Provided Code - Resets the submit button
+      setIsSubmitting(false);
     }
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  };
 
   const header = (
     <header className="signup-header">
@@ -143,7 +164,10 @@ function GeneralAccount() {
         {header}
         <section className="signup-confirmation">
           <h2>You have been signed up!</h2>
-          <p>Your account has been created successfully. A confirmation has been sent to your email.</p>
+          <p>
+            Your account has been created successfully. A confirmation has been
+            sent to your email.
+          </p>
           <a href="/login" className="submit-button">
             Continue to log in
           </a>
@@ -282,7 +306,11 @@ function GeneralAccount() {
         </div>
 
         {errors.form && <span className="error">{errors.form}</span>}
-        <button type="submit" className="createacc-button" disabled={isSubmitting}>
+        <button
+          type="submit"
+          className="createacc-button"
+          disabled={isSubmitting}
+        >
           {isSubmitting ? "Creating Account..." : "Create Account"}
         </button>
       </form>
