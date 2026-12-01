@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./GeneralAccount.css";
+import GeneralAccCon from "../General Account/GeneralAccCon";
 import axios from "axios";
 
 const FIELD_ID = {
@@ -158,23 +159,7 @@ function GeneralAccount() {
     </header>
   );
 
-  if (submitted) {
-    return (
-      <main className="account">
-        {header}
-        <section className="signup-confirmation">
-          <h2>You have been signed up!</h2>
-          <p>
-            Your account has been created successfully. A confirmation has been
-            sent to your email.
-          </p>
-          <a href="/login" className="submit-button">
-            Continue to log in
-          </a>
-        </section>
-      </main>
-    );
-  }
+  if(submitted) return <GeneralAccCon />;
   return (
     <main className="signup">
       {header}

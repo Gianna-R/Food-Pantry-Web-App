@@ -180,15 +180,6 @@
     opacity:0.6;
     cursor:not-allowed;
 }
-.signup-confirmation{
-    text-align:center;
-}
-.signup-confirmation h2{
-    margin: 0 0 8px;
-}
-.signup-confirmation p{
-    margin: 0 0 20px;
-}
 @media (max-width: 420px){
     .signup{
         margin: 0 auto;
