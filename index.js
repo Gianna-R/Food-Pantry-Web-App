@@ -57,10 +57,12 @@ app.post("/api/accounts", async (req, res) => {
     const lastNameResult = validateName(lastName, "Last Name");
     // check if the result variables have an error, send error message to frontend if found
     if (firstNameResult.error){
-        return res.status(400).send(firstNameResult.error);
+        console.log(firstNameResult.error);
+        return res.status(400).send("Please enter a valid first name.");
     }
     if (lastNameResult.error){
-        return res.status(400).send(lastNameResult.error);
+        console.log(lastNameResult.error);
+        return res.status(400).send("Please enter a valid last name.");
     }
     // if result variables don't have an error, save the value in result variable to original name variables
     firstName = firstNameResult.value;
@@ -71,7 +73,8 @@ app.post("/api/accounts", async (req, res) => {
     const contactResult = validateContact(preferredSelection, phoneNumber);
     // check if the result variable has an error, send error message to frontend if found
     if (contactResult.error){
-        return res.status(400).send(contactResult.error);
+        console.log(contactResult.error);
+        return res.status(400).send("Please enter a valid phone number.");
     }
     // if result variable doesn't have an error, save the value in result variable to original phone number variable
     phoneNumber = contactResult.phoneNumber;
@@ -83,7 +86,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Email type is not a string.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Please enter a valid email address.");
     }
     // trim whitespace
     email = email.trim();
@@ -92,7 +95,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Email length is not between 1 and 100 characters.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Please enter a valid email address.");
     }
     // check if email is in a valid format
     const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -100,7 +103,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Invalid email address format.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Please enter a valid email address.");
     }
 
     //Validate password input
@@ -109,14 +112,14 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Password type is not a string.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Your password does not meet all requirements.");
     }
     // check if password is between 10 and 64 characters
     if (password.length < 10 || password.length > 64){
         // send error message to terminal
         console.log("Password length is not between 10 and 64 characters.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Your password does not meet all requirements.");
     }
     // check if password has at least one uppercase and one lowercase letter
     const pUpCaseRegEx = /[A-Z]/;
@@ -125,7 +128,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Password does not contain at least one uppercase and one lowercase letter.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Your password does not meet all requirements.");
     }
     // check if password has at least one special character
     const pSpecialCharRegEx = /[^A-Za-z0-9\s]/;
@@ -133,7 +136,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Password does not contain at least one special character.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Your password does not meet all requirements.");
     }
     // check if password has at least one number
     const pNumRegEx = /\d/;
@@ -141,7 +144,7 @@ app.post("/api/accounts", async (req, res) => {
         // send error message to terminal
         console.log("Password does not contain at least one number.");
         // exit request handler and send error message to frontend
-        return res.status(400).send("Unable to create account.");
+        return res.status(400).send("Your password does not meet all requirements.");
     }
 
     // Send the received values (besides password) in the terminal
@@ -170,7 +173,7 @@ app.post("/api/accounts", async (req, res) => {
     //Check if there was an error when creating the account
     if (result.error) {
         // send error message to the terminal
-        console.log("Error creating account", result.error.message);
+        console.log("Error from Supabase when creating account: ", result.error.message);
         // send the error response to front end and stop the handler
         return res.status(400).send("Unable to create account.");
     }
