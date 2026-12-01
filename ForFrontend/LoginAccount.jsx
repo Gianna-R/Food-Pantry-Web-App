@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+// Gianna - import link and useNavigate for navigation after login
+import { Link, useNavigate } from "react-router-dom";
 import "./LoginAccount.css";
 // Gianna - import supabase client
 import supabase from "../../supabaseClient";
@@ -16,6 +17,8 @@ export default function LoginAccount({ onSubmit, header, footer }) {
   const [status, setStatus] = useState("idle");
   //Prevents the defualt behavior of form submission. nextErrors variable catches 
   //the errors of invalid inputs and empty fields, which in return provides an error message to the user.
+  // Gianna - useNavigate hook to navigate after successful login
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {};
@@ -65,6 +68,9 @@ export default function LoginAccount({ onSubmit, header, footer }) {
         //if (!response.ok) throw new Error("Login failed");
       //}
       setStatus("idle");
+      
+      // Gianna - navigate to home page after successful login 
+      navigate("/roles", { replace: true });
     } catch {
       setStatus("error");
     }
