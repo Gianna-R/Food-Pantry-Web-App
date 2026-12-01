@@ -118,10 +118,10 @@
 }
 .volunteer_name[aria-invalid="true"],
 .volunteer_agree input[aria-invalid="true"] {
-  outline: 1px solid var(--vf-error);
+  outline: 2px solid var(--vf-error);
 }
 .volunteer-form :focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #1d1d1f;
   outline-offset: 2px;
 }
 @media (max-width: 480px) {
