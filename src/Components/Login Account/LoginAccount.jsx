@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./LoginAccount.css";
+import supabase from "../../../supabase/SupabaseClient.js";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -11,7 +12,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
-  //Prevents the defualt behavior of form submission. nextErrors variable catches 
+  //Prevents the defualt behavior of form submission. nextErrors variable catches
   //the errors of invalid inputs and empty fields, which in return provides an error message to the user.
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,18 +37,17 @@ export default function LoginAccount({ onSubmit, header, footer }) {
     //Submits the forms if all inputs are valid and stops any form submission with invalid/empty inputs.
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    
+
     setStatus("submitting");
+    //Implemented the supabase authentication within the code, provided by Gianna from Github.
+    //Supabase is now handling user login functionality.
     try {
-      if (onSubmit) {
-        await onSubmit({ email: email.trim(), password });
-      } else {
-        const response = await fetch(`${API_URL}/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email.trim(), password }),
-        });
-        if (!response.ok) throw new Error("Login failed");
+      const result = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password: password,
+      });
+      if (result.error) {
+        throw result.error;
       }
       setStatus("idle");
     } catch {
