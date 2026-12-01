@@ -44,6 +44,9 @@ axios version: v1.21.1
 supabase version: v2.120.0
 supabase version cli: v3.4.0
 
+*NTS - to find version, run command npm.cmd list react-dom 
+react-dom version: v19.3.0
+
 
 
 
