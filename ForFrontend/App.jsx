@@ -16,6 +16,15 @@ function App() {
 // track the signed-in session and initial loading state
 const [session, setSession] = useState(null);
 const [authLoading, setAuthLoading] = useState(true);
+
+// Gianna - membership state refresh after account created
+const [membershipRefresh, setMembershipRefresh] = useState(0);
+
+function refreshMembership() {
+    setMembership(null);
+    setMembershipRefresh((current) => current + 1);
+}
+
 // Gianna - track which account's membership has been checked
 const [membership, setMembership] = useState(null);
 const [membershipError, setMembershipError] = useState("");
@@ -76,7 +85,7 @@ useEffect(() => {
     return () => {
         cancelled = true;
     };
-}, [userId]);
+}, [userId, membershipRefresh]);
 
 // Gianna - wait for Supabase to restore the session before choosing a page
 if (authLoading) {
@@ -133,7 +142,7 @@ const homePath = isVolunteer ? "/volunteercentral" : "/roles";
                 ? <Navigate to="/login" replace />
                 : isVolunteer
                     ? <Navigate to="/volunteercentral" replace />
-                    : <VolunteerForm />
+                    : <VolunteerForm onContinue={refreshMembership} />
         }
     />
 

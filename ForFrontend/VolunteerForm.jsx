@@ -2,7 +2,7 @@ import { useState } from "react";
 import VolunteerCon from "../Volunteer Form/VolunteerCon";
 import "./VolunteerForm.css";
 // Gianna - import Supabase client
-import supabase from "../SupabaseClient";
+import supabase from "../../SupabaseClient";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -14,8 +14,8 @@ const VOLUNTEER_FORM_TERMS = [
   "I am over the age of eighteen (18) years and I am competent to sign this Volunteer Agreement.  I certify by placing my name in this box I consent to electronically signing.",
 ];
 
-// Gianna - removed onSubmit so it always uses the backend request
-export default function VolunteerForm({ header }) {
+// Gianna - removed onSubmit so it always uses the backend request, added onContinue
+export default function VolunteerForm({ header, onContinue }) {
   const [agree, setAgree] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState({});
@@ -105,7 +105,8 @@ export default function VolunteerForm({ header }) {
 };
 
   //If the form submits successfully, the page will render a confirmation page.
-  if(status === "submitted") return <VolunteerCon />;
+  // Gianna - keep the screen until the user continues
+  if(status === "submitted") return <VolunteerCon onContinue={onContinue} />;
   return (
     <form className="volunteer-form" onSubmit={handleSubmit} noValidate>
       {header && <header className="volunteer-form-header">{header}</header>}
@@ -157,7 +158,7 @@ export default function VolunteerForm({ header }) {
           )}
           {status === "error" && error.submit && (
             <p className="volunteer_error" role="alert">
-              {error.submit}
+              {errors.submit}
             </p>
           )}
           <button

@@ -1,9 +1,9 @@
 import { useState } from "react";
-// Gianna - import link and useNavigate for navigation after login
-import { Link, useNavigate } from "react-router-dom";
+// Gianna - import link 
+import { Link } from "react-router-dom";
 import "./LoginAccount.css";
 // Gianna - import supabase client
-import supabase from "../../supabaseClient";
+import supabase from "../../SupabaseClient";
 //
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -17,10 +17,10 @@ export default function LoginAccount({ onSubmit, header, footer }) {
   const [status, setStatus] = useState("idle");
   //Prevents the defualt behavior of form submission. nextErrors variable catches 
   //the errors of invalid inputs and empty fields, which in return provides an error message to the user.
-  // Gianna - useNavigate hook to navigate after successful login
-  const navigate = useNavigate();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === "submitting") return;
     const nextErrors = {};
 
     //Regex (regular expression) validation to ensure the user is inputting a valid email. Checks
@@ -69,9 +69,11 @@ export default function LoginAccount({ onSubmit, header, footer }) {
       //}
       setStatus("idle");
       
-      // Gianna - navigate to home page after successful login 
-      navigate("/roles", { replace: true });
-    } catch {
+    } catch (err) {
+      setErrors((current) => ({
+        ...current,
+        submit: err.message || "Unable to log in. Please try again.",
+      }));
       setStatus("error");
     }
   };
@@ -108,6 +110,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
             id="login-email"
             className="login_input"
             type="email"
+            disabled={status === "submitting"}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -125,6 +128,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
             id="login-password"
             className="login_input"
             type="password"
+            disabled={status === "submitting"}
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
@@ -136,9 +140,9 @@ export default function LoginAccount({ onSubmit, header, footer }) {
           />
           {renderError("password")}
         </div>
-        {status === "error" && (
+        {status === "error" && error.submit && (
           <p className="login_error" role="alert">
-            Incorrect email or password. Please try again.
+            {errors.submit}
           </p>
         )}
         <button
