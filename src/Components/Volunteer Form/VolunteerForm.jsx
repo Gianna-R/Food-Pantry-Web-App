@@ -1,4 +1,5 @@
 import { useState } from "react";
+import VolunteerCon from "../Volunteer Form/VolunteerCon";
 import "./VolunteerForm.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -25,7 +26,7 @@ export default function VolunteerForm({ onSubmit, header }) {
     if (!name.trim()) nextErrors.name = "Please provide a first and last name.";
     setError(nextErrors);
     if (Object.keys(nextErrors).length) return;
-
+//Come back to this block because Gianna should have code to validate on the backend.
     setStatus("submitting");
     try {
       if (onSubmit) {
@@ -45,20 +46,11 @@ export default function VolunteerForm({ onSubmit, header }) {
       setStatus("error");
     }
   };
-
+  //If the form submits successfully, the page will render a confirmation page.
+  if(status === "submitted") return <VolunteerCon />;
   return (
     <form className="volunteer-form" onSubmit={handleSubmit} noValidate>
       {header && <header className="volunteer-form-header">{header}</header>}
-      {status === "submitted" ? (
-        <div className="volunteer_body" role="status">
-          <h1 className="volunteer_title">
-            Thank you for signing up to volunteer!
-          </h1>
-          <p className="volunteer_text">
-            Thank you, {name.trim()}. Your signature has been recorded
-          </p>
-        </div>
-      ) : (
         <div className="volunteer_body">
           <h1 className="volunteer_title">Volunteer Form</h1>
           <div
@@ -118,7 +110,8 @@ export default function VolunteerForm({ onSubmit, header }) {
             Submit
           </button>
         </div>
-      )}
-    </form>
-  );
-}
+        </form>
+      );
+    }
+
+
