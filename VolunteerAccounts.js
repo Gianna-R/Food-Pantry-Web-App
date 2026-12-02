@@ -1,3 +1,4 @@
+// ready for test 1
 // Handles volunteer account creation for authenticated general users
 
 // load express and create a router
@@ -7,7 +8,7 @@ const router = express.Router();
 // Import authenticateUser function from Authentication.js
 const authenticateUser = require("./Authentication");
 // Import Supabase client from SupabaseClient.js
-const { createUserClient } = require("./SupabaseClient");
+const { createUserClient } = require("./SupabaseClientB");
 // Import validateRequestBody function  from ValidationFunctions.js
 const { validateRequestBody } = require("./ValidationFunctions.js");
 

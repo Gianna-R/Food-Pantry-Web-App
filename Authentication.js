@@ -1,7 +1,8 @@
+// ready for test 1
 // Verifies Supabase authentication before allowing access to protected routes
 
 // Import Supabase client from SupabaseClient.js
-const { supabase } = require("./SupabaseClient");
+const { supabase } = require("./SupabaseClientB");
 
 // Function to authenticate user
 async function authenticateUser(req, res, next) {

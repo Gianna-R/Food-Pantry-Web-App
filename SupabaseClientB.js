@@ -1,3 +1,4 @@
+// ready for test 1
 // Creates Supabase clients for backend authentication and database requests.
 
 const { createClient } = require("@supabase/supabase-js");

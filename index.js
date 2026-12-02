@@ -1,3 +1,4 @@
+//ready for test 1
 // Express Server with Supabase Integration
 
 // Express package
@@ -6,7 +7,7 @@ const express = require("express");
 // Import validation functions from ValidationFunctions.js
 const { validateName, validateContact, validateRequestBody } = require("./ValidationFunctions.js");
 // Import Supabase client from SupabaseClient.js
-const { supabase } = require("./SupabaseClient");
+const { supabase } = require("./SupabaseClientB");
 // Import volunteer account route from VolunteerAccounts.js
 const volunteerRoutes = require("./VolunteerAccounts");
 
