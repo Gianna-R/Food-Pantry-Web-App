@@ -1,0 +1,86 @@
+.voulonteeracc-confirm{
+    --sc-bg: #f7f7f7;
+    --sc-control: #d9d9d9;
+    --sc-ink: #1d1d1f;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin: 32px auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--sc-bg);
+    color: var(--sc-ink);
+    border: 1px solid #dcdcdc;
+    font-family: "Inter", system-ui, apple-system, "Segoe UI", sans-serif;
+}
+.volunteeracc-confirm *,
+.volunteeracc-confirm *::before,
+.volunteeracc-confirm *::after{
+    box-sizing: border-box;
+}
+.volunteeracc-confirm_header,
+.volunteeracc-confirm_footer{
+    padding: 10px 0;
+    font-size: 24px;
+    text-align: center;
+}
+.volunteeracc-confirm_header{
+    border-bottom: 1px solid #000
+}
+.volunteeracc-confirm_footer{
+    border-top: 1px solid #000
+}
+.volunteeracc-confirm_body{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px 24px;
+    text-align: center;
+}
+.volunteeracc-confirm_badge{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    background: var(--sc-control);
+}
+.volunteeracc-confirm_title{
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+.volunteeracc-confirm_message{
+    margin: 0;
+    max-width: 460px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+.volunteeracc_link{
+ padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 420px){
+    .volunteeracc-confirm{
+        margin: 0 auto;
+        border-left: 0;
+        border-right: 0;
+    }
+    .volunteeracc-confirm_title{
+        font-size: 26px;
+    }
+    .volunteeracc-confirm_message{
+        font-size: 16px;
+    }
+}
