@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./LoginAccount.css";
 import supabase from "../../../supabase/SupabaseClient.js";
 
@@ -14,6 +14,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
   const [status, setStatus] = useState("idle");
   //Prevents the defualt behavior of form submission. nextErrors variable catches
   //the errors of invalid inputs and empty fields, which in return provides an error message to the user.
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {};
@@ -50,16 +51,20 @@ export default function LoginAccount({ onSubmit, header, footer }) {
         throw result.error;
       }
       setStatus("idle");
+      //If the user is able to login, they will be rerouted to the roles page where they can click their role.
+      navigate ("/roles",{replace: true});
     } catch {
       setStatus("error");
     }
   };
-
+  //The invalid function checks if there are any errors in the input fields 
+  // and returns the appropriate aria attributes for accessibility.
   const invalid = (name) => ({
     "aria-invalid": Boolean(errors[name]),
     "aria-errormessage": errors[name] ? `login-${name}-error` : undefined,
   });
-
+ //The renderError function checks if there are any errors in the input fields 
+ // and returns the appropriate error message for the user.
   const renderError = (name) =>
     errors[name] && (
       <p className="login_error" id={`login-${name}-error`} role="alert">
