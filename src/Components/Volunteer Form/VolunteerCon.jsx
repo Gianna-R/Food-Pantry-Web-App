@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+//import { Link } from "react-router-dom";
 import "./VolunteerCon.css";
 
-export default function VolunteerCon({ header, footer }) {
+export default function VolunteerCon({ header, footer, onContinue }) {
   return (
     <main className="volunteeracc-confirm" role="status">
       {header && (
@@ -17,9 +17,13 @@ export default function VolunteerCon({ header, footer }) {
         <p className="volunteeracc-confirm_message">
           You are now eligible to volunteer.
         </p>
-        <Link className="volunteeracc_link" to="/volunteercentral">
-          Return to Homepage
-        </Link>
+        <button
+            type="button"
+            className="volunteeracc_link"
+            onClick={onContinue}
+        >
+            Return to Homepage
+        </button>
       </section>
       {footer && (
         <footer className="volunteeracc-confirm_footer">{footer}</footer>
