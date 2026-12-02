@@ -158,7 +158,7 @@ function GeneralAccount() {
       </p>
     </header>
   );
-
+  //If the form is submitted render the confirmation page 
   if(submitted) return <GeneralAccCon />;
   return (
     <main className="signup">
