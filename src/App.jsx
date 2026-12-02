@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 import LoginAccount from "./Components/Login Account/LoginAccount.jsx";
 import GeneralAccount from "./Components/General Account/GeneralAccount.jsx";
 import PantryRole from "./Components/Pantry Role/PantryRole.jsx";
@@ -6,141 +6,159 @@ import VolunteerForm from "./Components/Volunteer Form/VolunteerForm.jsx";
 import VolunteerPage from "./Components/Volunteer Central/VolunteerPage.jsx";
 import "./App.css";
 
-//Importing the supabase, useeffect, and usestate.
+// Gianna - import Supabase and useEffect and useState
 import { useEffect, useState } from "react";
-import supabase from "./supabase/SupabaseClient.js";
+import supabase from "./supabaseClient.js";
 
 function App() {
-  //Session tracking utilizing Supabase
-  //tracking the signed-in session and intial state
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
-  const [membership, setMembership] = useState(null);
-  const [membershipError, setMembershipError] = useState(null);
-  
-  //Receiving the intial sessions later logins, logout, and token changes.
-  useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, currentSession) => {
-      setSession(currentSession);
-      setAuthLoading(false);
-    });
-    //When the componenet is removed stop listening on the current session changes.
+
+// Gianna - session tracking using Supabase
+// track the signed-in session and initial loading state
+const [session, setSession] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
+
+// Gianna - membership state refresh after account created
+const [membershipRefresh, setMembershipRefresh] = useState(0);
+
+function refreshMembership() {
+    setMembership(null);
+    setMembershipRefresh((current) => current + 1);
+}
+
+// Gianna - track which account's membership has been checked
+const [membership, setMembership] = useState(null);
+const [membershipError, setMembershipError] = useState("");
+
+    // Gianna - receive the initial session and later login, logout, and token changes
+    useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+        (_event, currentSession) => {
+            setSession(currentSession);
+            setAuthLoading(false);
+        }
+    );
+
+    // Gianna - stop listening when component is removed
     return () => subscription.unsubscribe();
-  }, []);
-  const userId = session?.user?.id;
-  useEffect(() => {
+}, []);
+
+// Gianna - check if the signed-in user is a volunteer
+const userId = session?.user.id;
+
+useEffect(() => {
     let cancelled = false;
-    setMembershipError(null);
+
+    setMembership(null);
     setMembershipError("");
 
     if (!userId) return;
 
     async function checkMembership() {
-      try {
-        const { data, error } = await supbase
-          .from("Volunteers")
-          .select("id")
-          .eq("auth_user_id", userId)
-          .maybeSingle();
+        try {
+            // Gianna - RLS must allow this user to read their own volunteer record.
+            const { data, error } = await supabase
+                .from("Volunteers")
+                .select("id")
+                .eq("auth_user_id", userId)
+                .maybeSingle();
 
-        if (error) throw error;
-        if (!cancelled) {
-          setMembership({
-            userId,
-            isVolunteer: data !== null,
-          });
+            if (error) throw error;
+
+            if (!cancelled) {
+                setMembership({
+                    userId,
+                    isVolunteer: data !== null
+                });
+            }
+        } catch {
+            if (!cancelled) {
+                setMembershipError(
+                    "Unable to load your account. Please refresh to try again."
+                );
+            }
         }
-      } catch {
-        if (!cancelled) {
-          setMembershipError(
-            "Unable to load your account.Please refresh to try again.",
-          );
-        }
-      }
     }
+
     checkMembership();
 
-    // Ignore if the component is removed, or if the user changes membership
+    // Ignore results if the user changes or the component is removed.
     return () => {
-      cancelled = true;
+        cancelled = true;
     };
-  }, [userId]);
+}, [userId, membershipRefresh]);
 
-  //Waiting for Supabase to restore the session before navigating to the appropriate page. 
-  if (authLoading) {
+// Gianna - wait for Supabase to restore the session before choosing a page
+if (authLoading) {
     return <p role="status">Checking your login...</p>;
-  }
-  if (session && membershipError) {
-    return <p role="alert">{membershipError}</p>;
-  }
-  if (session && membership?.userId !== userId) {
-    return <p role="status">Loading your account...</p>;
-  }
+}
 
-  //Choose page to navigate to when the membership has been checked.
-  const isVolunteer = membership?.isVolunteer === true;
-  const homePath = isVolunteer ? "/volunteercentral" : "/roles";
-  
-  //Rendering the appropriate page based on the user's session and membership status.
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={<Navigate to={session ? homePath : "/login"} replace />}
-        />
-        <Route
-          path="/login"
-          element={
-            session ? <Navigate to={homePath} replace /> : <LoginAccount />
-          }
-        />
-        <Route path="/signup" element={<GeneralAccount />} />
-        <Route
-          path="/roles"
-          element={!session ? <Navigate to="/login" replace /> : <PantryRole />}
-        />
-        <Route
-          path="/volunteerform"
-          element={
-            !session ? (
-              <Navigate to="/login" replace />
-            ) : isVolunteer ? (
-              <Navigate to="/volunteercentral" replace />
-            ) : (
-              <PantryRole />
-            )
-          }
-        />
-        <Route
-          path="/volunteerform"
-          element={
-            !session ? (
-              <Navigate to="/login" replace />
-            ) : isVolunteer ? (
-              <Navigate to="/volunteercentral" replace />
-            ) : (
-              <VolunteerForm />
-            )
-          }
-        />
-        <Route
-          path="/volunteercentral"
-          element={
-            !session ? (
-              <Navigate to="/login" replace />
-            ) : !isVolunteer ? (
-              <VolunteerPage />
-            ) : (
-              <Navigate to="roles" replace />
-            )
-          }
-        />
-      </Routes>
-    </BrowserRouter>
-  );
+if (session && membershipError) {
+    return <p role="alert">{membershipError}</p>;
+}
+
+if (session && membership?.userId !== userId) {
+    return <p role="status">Loading your account...</p>;
+}
+
+// Choose the destination after membership has been checked.
+const isVolunteer = membership?.isVolunteer === true;
+const homePath = isVolunteer ? "/volunteercentral" : "/roles";
+
+// Gianna - render the router with the routes
+ return(
+  <BrowserRouter>
+  <Routes>
+    <Route
+        path="/"
+        element={<Navigate to={session ? homePath : "/login"} replace />}
+    />
+
+    <Route
+        path="/login"
+        element={
+            session
+                ? <Navigate to={homePath} replace />
+                : <LoginAccount />
+        }
+    />
+
+    <Route path="/signup" element={<GeneralAccount />} />
+
+    <Route
+        path="/roles"
+        element={
+            !session
+                ? <Navigate to="/login" replace />
+                : isVolunteer
+                    ? <Navigate to="/volunteercentral" replace />
+                    : <PantryRole />
+        }
+    />
+
+    <Route
+        path="/volunteerform"
+        element={
+            !session
+                ? <Navigate to="/login" replace />
+                : isVolunteer
+                    ? <Navigate to="/volunteercentral" replace />
+                    : <VolunteerForm onContinue={refreshMembership} />
+        }
+    />
+
+    <Route
+        path="/volunteercentral"
+        element={
+            !session
+                ? <Navigate to="/login" replace />
+                : isVolunteer
+                    ? <VolunteerPage />
+                    : <Navigate to="/roles" replace />
+        }
+    />
+</Routes>
+  </BrowserRouter>
+ );
 }
 
 export default App;
