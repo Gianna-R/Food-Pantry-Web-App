@@ -1,6 +1,8 @@
 import { useState } from "react";
 import VolunteerCon from "../Volunteer Form/VolunteerCon";
 import "./VolunteerForm.css";
+// Gianna - import Supabase client
+import supabase from "../../SupabaseClient";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -12,42 +14,99 @@ const VOLUNTEER_FORM_TERMS = [
   "I am over the age of eighteen (18) years and I am competent to sign this Volunteer Agreement.  I certify by placing my name in this box I consent to electronically signing.",
 ];
 
-export default function VolunteerForm({ onSubmit, header }) {
+// Gianna - removed onSubmit so it always uses the backend request, added onContinue
+export default function VolunteerForm({ header, onContinue }) {
   const [agree, setAgree] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState({});
   const [status, setStatus] = useState("idle");
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    const nextErrors = {};
-    if (!agree)
-      nextErrors.agree = "You must agree to the terms and conditions.";
-    if (!name.trim()) nextErrors.name = "Please provide a first and last name.";
-    setError(nextErrors);
-    if (Object.keys(nextErrors).length) return;
-//Come back to this block because Gianna should have code to validate on the backend.
-    setStatus("submitting");
-    try {
-      if (onSubmit) {
-        await onSubmit({ signedname: name.trim(), agree });
-      } else {
-        const res = await fetch(`${API_URL}/volunteer`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ signedname: name.trim(), agree }),
-        });
-        if (!res.ok) throw new Error("Failed to submit form");
-      }
-      setStatus("submitted");
-    } catch {
-      setStatus("error");
+  e.preventDefault();
+  if (status === "submitting") return;
+
+  const signedName = name.trim();
+  const nextErrors = {};
+
+  if (!agree) {
+    nextErrors.agree = "You must agree to the terms and conditions.";
+  }
+
+  if (!signedName) {
+    nextErrors.name = "Please provide your name.";
+  } else if (signedName.length > 100) {
+    nextErrors.name = "Your name must be 100 characters or fewer.";
+  } else if (!/^[A-Za-z ]+$/.test(signedName)) {
+    nextErrors.name = "Use only English letters and spaces.";
+  }
+
+  setError(nextErrors);
+  if (Object.keys(nextErrors).length) return;
+
+  setStatus("submitting");
+
+  try {
+    // Get the token for the currently logged-in user.
+    const { data, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) {
+      throw new Error("Unable to check your login. Please try again.");
     }
-  };
+
+    const token = data.session?.access_token;
+
+    if (!token) {
+      throw new Error("Please log in before registering as a volunteer.");
+    }
+
+    const res = await fetch(`${API_URL}/volunteer`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        signedname: signedName,
+        agree,
+      }),
+    });
+
+    // Show success only when the backend accepts the registration.
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Your login could not be verified. Please log in again.");
+      }
+
+      if (res.status === 409) {
+        throw new Error("You already have a volunteer account.");
+      }
+
+      if (res.status === 400) {
+        throw new Error("Please check your name and agreement, then try again.");
+      }
+
+      throw new Error(
+        "We couldn't complete your registration. Please try again."
+      );
+    }
+
+    setStatus("submitted");
+  } catch (err) {
+    setError((current) => ({
+      ...current,
+      submit:
+        err instanceof TypeError
+          ? "Unable to reach the server. Check your connection and try again."
+          : err.message || "Unable to submit your form. Please try again.",
+    }));
+    setStatus("error");
+  }
+};
+
   //If the form submits successfully, the page will render a confirmation page.
-  if(status === "submitted") return <VolunteerCon />;
+  // Gianna - keep the screen until the user continues
+  if(status === "submitted") return <VolunteerCon onContinue={onContinue} />;
   return (
     <form className="volunteer-form" onSubmit={handleSubmit} noValidate>
       {header && <header className="volunteer-form-header">{header}</header>}
@@ -97,9 +156,9 @@ export default function VolunteerForm({ onSubmit, header }) {
               {error.name}
             </p>
           )}
-          {status === "error" && (
+          {status === "error" && error.submit && (
             <p className="volunteer_error" role="alert">
-              There was an error submitting your form. Please try again.
+              {errors.submit}
             </p>
           )}
           <button
@@ -107,11 +166,9 @@ export default function VolunteerForm({ onSubmit, header }) {
             type="submit"
             disabled={status === "submitting"}
           >
-            Submit
+            {status === "submitting" ? "Submitting..." : "Submit"}
           </button>
         </div>
         </form>
       );
     }
-
-
