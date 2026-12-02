@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#Ignoring the .env file when pushing to github. WE DO NOT WANT THE PUBLISHABLE KEY TO BE SHOWN!!!
+.env
+.env.*
+!.env.example
