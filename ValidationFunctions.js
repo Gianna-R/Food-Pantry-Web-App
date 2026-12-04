@@ -119,10 +119,48 @@ function validateRequestBody(req, res, next){
 
 }
 
+// Validate both password fields (besides if the second field matches the first, thats in index.js)
+function validatePassword(value, fieldLabel){
+
+    // check if password is a string
+    if (typeof value !== "string"){
+        // stop and send error 
+        return {error: `${fieldLabel} must be a string.`};
+    }
+    // check if password is between 10 and 64 characters
+    if (value.length < 10 || value.length > 64){
+        //  stop and send error 
+        return {error: `${fieldLabel} Password length is not between 10 and 64 characters.`};
+    }
+    // check if password has at least one uppercase and one lowercase letter
+    const pUpCaseRegEx = /[A-Z]/;
+    const pLowCaseRegEx = /[a-z]/;
+    if (!pUpCaseRegEx.test(value) || !pLowCaseRegEx.test(value)){
+        // stop and send error 
+        return {error: `${fieldLabel} Password does not contain at least one uppercase and one lowercase letter.`};
+    }
+    // check if password has at least one special character
+    const pSpecialCharRegEx = /[^A-Za-z0-9\s]/;
+    if (!pSpecialCharRegEx.test(value)){
+        // stop and send error 
+        return {error: `${fieldLabel} Password does not contain at least one special character.`};
+    }
+    // check if password has at least one number
+    const pNumRegEx = /\d/;
+    if (!pNumRegEx.test(value)){
+        // stop and send error
+        return {error: `${fieldLabel} Password does not contain at least one number.`};
+    }
+
+    //return value if it passes all validation checks
+    return {value: value};
+}
+
 
 // Export the functions from this file
 module.exports = {
     validateName,
     validateContact,
-    validateRequestBody
+    validateRequestBody,
+    validatePassword
 }
