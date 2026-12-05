@@ -1,7 +1,9 @@
+// ready for test 1
 import { useState } from "react";
+import GeneralAccCon from "./GeneralAccCon.jsx";
 import "./GeneralAccount.css";
-import GeneralAccCon from "../General Account/GeneralAccCon";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 const FIELD_ID = {
   firstName: "firstNameInput",
@@ -10,6 +12,7 @@ const FIELD_ID = {
   phone: "phoneNumberInput",
   contactMethod: "preferredSelection",
   password: "passwordInput",
+  verifyPassword: "verifyPasswordInput",
 };
 //Constant variable for the contact methods the user can choose from
 const CONTACT_METH = [
@@ -60,7 +63,7 @@ function GeneralAccount() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   //Costant declared variable for the phone number digits we are collecting utilizing regex.
-  const phoneDigits = phoneNum.replace(/\D/g, "");
+  const phoneDigits = phoneNum.replace(/\D/g, "", "-");
 
   const validate = () => {
     const newErrors = {};
@@ -68,7 +71,24 @@ function GeneralAccount() {
     if (!firstName.trim() || !lastName.trim()) {
       newErrors.name = "Please enter your first and last name.";
     }
-    //Validating the email input to ensure that inputing an email with a "@" and "." symbol.
+    //Validating if a user inputs anything in the name field that is not a uppercase or lowercase letter, an error is thrown
+    //anything that is not a letter will not be accepted in the name field.
+    if (
+      !/^[a-zA-Z]+$/.test(firstName.trim()) ||
+      !/^[a-zA-Z]+$/.test(lastName.trim())
+    ) {
+      newErrors.name = "Please enter a valid first and last name.";
+    }
+    if (!firstName.trim() || !lastName.trim()) {
+      newErrors.name = "Please enter a valid first and last name.";
+    }
+    //Validating that the usee is only inputting a maximum of 25 characters in the first and last name field, 
+    // if the user inputs more than 25 characters an error is thrown.
+    if (firstName.trim().length > 25 || lastName.trim().length > 25) {
+      newErrors.name = "Please enter a valid first and last name.";
+    }
+  
+    //Validating the email input to ensure that inputing an email with a "@" symbol.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = "Please enter a valid email address.";
     }
@@ -77,9 +97,15 @@ function GeneralAccount() {
     if (contactMeth === "phone" && !phoneDigits) {
       newErrors.phone =
         "Please provide a phone number if you prefer this form of contact.";
+
       //This validates if the phoneNum (the variable for the phone number field) is 10 numbers long (e.g. 6305678901).
     } else if (phoneNum && phoneDigits.length < 10) {
       newErrors.phone = "Please enter a valid phone number";
+
+      //This validates if the phoneDigits variable matches the phoneNum variable that utilizes regex to ensure that the user inputs a valid phone number. 
+      // If the phoneDigits variable does not match the phoneNum variable, an error is thrown stating that the user needs to input a valid phone number.
+    } else if (phoneDigits !== phoneNum) {
+      newErrors.phone = "Please enter a valid phone number ";
     }
     //This validates that if the password does not meet all requirements, an error would be thrown
     //stating the password needs to have all requirements.
@@ -107,6 +133,7 @@ function GeneralAccount() {
       [FIELD_ID.phone]: phoneNum.trim(),
       [FIELD_ID.contactMethod]: contactMeth,
       [FIELD_ID.password]: password,
+      [FIELD_ID.verifyPassword]: verifyPass,
     };
 
     setIsSubmitting(true);
@@ -116,19 +143,18 @@ function GeneralAccount() {
       await axios.post("/api/accounts", payload);
       setSubmitted(true);
     } catch (error) {
-      //Gianna's Provided Code - Reads the backends HTTP status message and saves
-      //them in variables
+      // Gianna - read the backends HTTP status and message and save them in variables
       const status = error.response?.status;
       const message = error.response?.data;
 
+      // Gianna - if the error is a 400 or 409 (and the message is a string) set the form error to the message
       if (
         (status === 400 || status === 409) &&
         typeof message === "string" &&
         message.trim()
       ) {
         setErrors({ form: message });
-      } //Gianna Provided Code - if the error is not a 400, 409, or if
-      //if the message is not a string set a generic error message
+      } // Gianna - if the error is not a 400 or 409, (or if the message is not a string) set a generic error message
       else {
         setErrors({
           form: "Unable to create account. Please try again.",
@@ -137,15 +163,13 @@ function GeneralAccount() {
     } finally {
       //if (error.response?.status === 409) {
       //setErrors({
-      //email: "An account with this email already exists. Please try logging in instead.",
-      //});
+      // email: "An account with this email already exists. Please try logging in instead.",
+      // });
       //} else {
       //setErrors({ form: "Something went wrong. Please try again." });
       //}
-      //} finally {
-      //setIsSubmitting(false);
-
-      //Gianna's Provided Code - Resets the submit button
+      //}
+      // Gianna - reset the submit button
       setIsSubmitting(false);
     }
   };
@@ -156,10 +180,18 @@ function GeneralAccount() {
       <p className="signup-required-note">
         All fields marked with an asterisk(*) are required
       </p>
+       <p className="signup-login">
+          Already have an account?{" "}
+          <Link className="signup-link" to="/login">
+            Log in 
+          </Link>
+        </p>
     </header>
   );
-  //If the form is submitted render the confirmation page 
-  if(submitted) return <GeneralAccCon />;
+
+  if (submitted) {
+    return <GeneralAccCon />;
+  }
   return (
     <main className="signup">
       {header}
@@ -289,7 +321,6 @@ function GeneralAccount() {
             ))}
           </ul>
         </div>
-
         {errors.form && <span className="error">{errors.form}</span>}
         <button
           type="submit"

@@ -1,5 +1,5 @@
 .login {
-  --lg--bg: #fff;
+  --lg-bg: #fff;
   --lg-control: #d9d9d9;
   --lg-ink: #1e1e1e;
   --lg-muted: #6b6b70;
@@ -22,44 +22,44 @@
 .login *::after {
   box-sizing: border-box;
 }
-.login_header,
-.login_footer {
+.login-header,
+.login-footer {
   padding: 8px 0;
   font-size: 24px;
   font-weight: 700;
   text-align: center;
 }
-.login_header {
+.login-header {
   border-bottom: 1px solid var(--lg-border);
 }
-.login_footer {
+.login-footer {
   border-top: 1px solid var(--lg-border);
 }
 
-.login_body {
+.login-body {
   flex: 1;
   display: flex;
   flex-direction: column;
   padding: 0 42px 36px;
 }
-.login_title {
+.login-title {
   margin: 32px 0 0;
   font-size: 40px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
 }
-.login_subtitle {
+.login-subtitle {
   margin: 6px 0 0;
   font-size: 16px;
   font-style: italic;
   color: var(--lg-muted);
   text-align: center;
 }
-.login_signup {
+.login-signup {
   margin: 28px 0 0;
 }
-.login_link {
+.login-link {
   padding: 0;
   border: 0;
   background: none;
@@ -68,15 +68,15 @@
   text-decoration: underline;
   cursor: pointer;
 }
-.login_field {
+.login-field {
   display: flex;
   flex-direction: column;
   margin-top: 24px;
 }
-.login_field label {
+.login-field label {
   margin-bottom: 8px;
 }
-.login_input {
+.login-input {
   width: 100%;
   height: 44px;
   padding: 0 14px;
@@ -86,7 +86,7 @@
   color: #000;
   font: inherit;
 }
-.login_submit {
+.login-submit {
   align-self: flex-start;
   margin-top: 32px;
   padding: 10px 24px;
@@ -97,17 +97,17 @@
   font: inherit;
   cursor: pointer;
 }
-.login_submit:disabled {
+.login-submit:disabled {
   opacity: 0.6;
   cursor: progress;
 }
-.login .login_error {
+.login .login-error {
   margin: 6px 0 0;
   color: var(--lg-error);
   font-size: 0.85rem;
   font-weight: 450;
 }
-.login_input[aria-invalid="true"] {
+.login-input[aria-invalid="true"] {
   outline: 2px solid var(--lg-error);
 }
 .login :focus-visible {
@@ -118,12 +118,12 @@
   .login {
     font-size: 16px;
     width: auto;
-    font-size: 16px;
+    
   }
-  .login_title {
+  .login-title {
     font-size: 32px;
   }
-  .login_body {
+  .login-body {
     padding-left: 20px;
     padding-right: 20px;
   }

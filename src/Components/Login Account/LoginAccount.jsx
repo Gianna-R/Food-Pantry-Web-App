@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import "./LoginAccount.css";
 // Gianna - import supabase client
 import supabase from "../../SupabaseClient";
-//
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -32,7 +31,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
     //If an email address is not present in the email field and the user tries to submit the form,
     //the error will be caught stating that the user will need to provide an email before logging in.
     if (!email.trim()) {
-      nextErrors.email = "Please provide an email.";
+      nextErrors.email = "Please provide a email.";
     }
     //If there is no password and the user tries to submit the login form, the error is caught and
     //will display "please provide a password".
@@ -85,7 +84,7 @@ export default function LoginAccount({ onSubmit, header, footer }) {
 
   const renderError = (name) =>
     errors[name] && (
-      <p className="login_error" id={`login-${name}-error`} role="alert">
+      <p className="login-error" id={`login-${name}-error`} role="alert">
         {errors[name]}
       </p>
     );
@@ -93,22 +92,22 @@ export default function LoginAccount({ onSubmit, header, footer }) {
   return (
     <form className="login" onSubmit={handleSubmit} noValidate>
       {header && <header className="login-header">{header}</header>}
-      <div className="login_body">
-        <h1 className="login_title">Login</h1>
-        <p className="login_subtitle">
+      <div className="login-body">
+        <h1 className="login-title">Login</h1>
+        <p className="login-subtitle">
           Please enter your email and password to log in.
         </p>
-        <p className="login_signup">
+        <p className="login-signup">
           Need to create an account?{" "}
-          <Link className="login_link" to="/signup">
+          <Link className="login-link" to="/signup">
             Sign Up
           </Link>
         </p>
-        <div className="login_field">
+        <div className="login-field">
           <label htmlFor="login-email">Email</label>
           <input
             id="login-email"
-            className="login_input"
+            className="login-input"
             type="email"
             disabled={status === "submitting"}
             value={email}
@@ -122,11 +121,11 @@ export default function LoginAccount({ onSubmit, header, footer }) {
           />
           {renderError("email")}
         </div>
-        <div className="login_field">
+        <div className="login-field">
           <label htmlFor="login-password">Password</label>
           <input
             id="login-password"
-            className="login_input"
+            className="login-input"
             type="password"
             disabled={status === "submitting"}
             value={password}
@@ -140,20 +139,20 @@ export default function LoginAccount({ onSubmit, header, footer }) {
           />
           {renderError("password")}
         </div>
-        {status === "error" && error.submit && (
-          <p className="login_error" role="alert">
+        {status === "error" && errors.submit && (
+          <p className="login-error" role="alert">
             {errors.submit}
           </p>
         )}
         <button
           type="submit"
-          className="login_submit"
+          className="login-submit"
           disabled={status === "submitting"}
         >
           Log in
         </button>
       </div>
-      {footer && <footer className="login_footer">{footer}</footer>}
+      {footer && <footer className="login-footer">{footer}</footer>}
     </form>
   );
 }

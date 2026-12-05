@@ -47,7 +47,8 @@ supabase version cli: v3.4.0
 *NTS - to find version, run command npm.cmd list react-dom 
 react-dom version: v19.3.0
 
-
+*NTS - to find version, run command npm.cmd list cors
+cors version: v2.8.6(backend server only)
 
 
 

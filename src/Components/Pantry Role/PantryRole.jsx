@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LogoutButton from "../LogoutButton";
 import "./PantryRole.css";
 
 //The svg provided by figma to import the heart icon provided on 
@@ -64,17 +65,19 @@ function RoleIcon() {
     </svg>
   );
 }
+//Inserted the logout button component to allow the user to log out of their accounts.
 const ROLES = [{ label: "Volunteer", to: "/volunteerform", icon: <RoleIcon /> }];
 export default function PantryRole() {
   return (
     <main className="role">
-      <h1 className="role_title">Choose your role below</h1>
-      <ul className="role_list">
+      <LogoutButton />
+      <h1 className="role-title">Choose your role below</h1>
+      <ul className="role-list">
         {ROLES.map((role) => (
           <li key={role.label}>
-            <Link className="role_card" to={role.to}>
-              <span className="role_circle">{role.icon}</span>
-              <span className="role_label">{role.label}</span>
+            <Link className="role-card" to={role.to}>
+              <span className="role-circle">{role.icon}</span>
+              <span className="role-label">{role.label}</span>
             </Link>
           </li>
         ))}

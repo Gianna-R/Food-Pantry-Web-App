@@ -8,7 +8,7 @@ import "./App.css";
 
 // Gianna - import Supabase and useEffect and useState
 import { useEffect, useState } from "react";
-import supabase from "./supabaseClient.js";
+import supabase from "./SupabaseClient.js";
 
 function App() {
 

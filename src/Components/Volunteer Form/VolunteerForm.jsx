@@ -27,17 +27,18 @@ export default function VolunteerForm({ header, onContinue }) {
 
   const signedName = name.trim();
   const nextErrors = {};
-
+//Validating the checkbox input to ensure the user has agreed to the terms and conditions before submitting  the form.
   if (!agree) {
     nextErrors.agree = "You must agree to the terms and conditions.";
   }
-
+//Validating the name input to ensure it is not empty and that it does not exceed 100 characters.
+//Also validating that the name input only contains letter and spaces and does not contain any special characters or numbers.
   if (!signedName) {
     nextErrors.name = "Please provide your name.";
   } else if (signedName.length > 100) {
     nextErrors.name = "Your name must be 100 characters or fewer.";
   } else if (!/^[A-Za-z ]+$/.test(signedName)) {
-    nextErrors.name = "Use only English letters and spaces.";
+    nextErrors.name = "Please enter letters only, no numbers or symbols .";
   }
 
   setError(nextErrors);
@@ -110,10 +111,10 @@ export default function VolunteerForm({ header, onContinue }) {
   return (
     <form className="volunteer-form" onSubmit={handleSubmit} noValidate>
       {header && <header className="volunteer-form-header">{header}</header>}
-        <div className="volunteer_body">
-          <h1 className="volunteer_title">Volunteer Form</h1>
+        <div className="volunteer-body">
+          <h1 className="volunteer-title">Volunteer Form</h1>
           <div
-            className="volunteer_text_scroll"
+            className="volunteer-text-scroll"
             tabIndex={0}
             role="region"
             aria-label="Volunteer Form Terms and Conditions"
@@ -122,7 +123,7 @@ export default function VolunteerForm({ header, onContinue }) {
               <p key={index}>{term}</p>
             ))}
           </div>
-          <label className="volunteer_agree">
+          <label className="volunteer-agree">
             <input
               type="checkbox"
               checked={agree}
@@ -135,12 +136,12 @@ export default function VolunteerForm({ header, onContinue }) {
             <span>{VOLUNTEER_FORM_TERMS[4]}</span>
           </label>
           {error.agree && (
-            <p className="volunteer_error" role="alert">
+            <p className="volunteer-error" role="alert">
               {error.agree}
             </p>
           )}
           <input
-            className="volunteer_name"
+            className="volunteer-name"
             type="text"
             value={name}
             onChange={(e) => {
@@ -152,17 +153,17 @@ export default function VolunteerForm({ header, onContinue }) {
             aria-invalid={!!error.name}
           />
           {error.name && (
-            <p className="volunteer_error" role="alert">
+            <p className="volunteer-error" role="alert">
               {error.name}
             </p>
           )}
           {status === "error" && error.submit && (
-            <p className="volunteer_error" role="alert">
-              {errors.submit}
+            <p className="volunteer-error" role="alert">
+              {error.submit}
             </p>
           )}
           <button
-            className="volunteer_submit"
+            className="volunteer-submit"
             type="submit"
             disabled={status === "submitting"}
           >

@@ -22,13 +22,13 @@
 .role *::after{
     box-sizing: border-box;
 }
-.role_title{
+.role-title{
     margin: 0 0 32px;
     font-size: 18px;
     font-weight: 700;
     text-align: center;
 }
-.role_list{
+.role-list{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -37,7 +37,7 @@
     padding: 0;
     list-style: none;
 }
-.role_card{
+.role-card{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -46,7 +46,7 @@
     text-decoration: none;
     cursor: pointer;
 }
-.role_circle{
+.role-circle{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -54,16 +54,16 @@
     height: 160px;
     border-radius: 50%;
     background: var(--rl-control);
-    transition: background 0.15s ease
+    transition: background 0.15s ease;
 }
-.role_card:hover .role_circle{
+.role-card:hover .role-circle{
     background: #b3b3b3;
 }
-.role_label{
+.role-label{
     font-size: 16px;
     font-weight: 700;
 }
-.role_card:focus-visible{
+.role-card:focus-visible{
     outline: 3px solid #1d1d1f;
     outline-offset: 6px;
     border-radius: 8px;
@@ -72,7 +72,7 @@
     .role{
         margin: 24px auto;
     }
-    .role_circle{
+    .role-circle{
         width: 140px;
         height: 140px;
     }

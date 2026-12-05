@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LogoutButton from "../LogoutButton";
 import "./VolunteerPage.css";
 
 //The svg provided by figma to import the manage shift, schedule shift, and check in icons provided on
@@ -136,29 +137,31 @@ export default function VolunteerPage({
   footer,
 }) {
   return (
+    //Imported the logout button component to allow the user to log out of their accounts.
     <main className="volunteercentral">
-      {header && <header className="volunteercentral_header">{header}</header>}
-      <div className="volunteercentral_body">
+      {header && <header className="volunteercentral-header">{header}</header>}
+      <div className="volunteercentral-body">
+        <LogoutButton />
         <Link
-          className="volunteercentral_user"
+          className="volunteercentral-user"
           to={profileTo}
           aria-label={`${name}, view profile`}
         >
-          <span className="volunteercentral_name">{name}</span>
+          <span className="volunteercentral-name">{name}</span>
           <ProfileIcon />
         </Link>
-        <ul className="volunteercentral_list">
+        <ul className="volunteercentral-list">
           {VOLUNTEER_CENTRAL.map((item) => (
             <li key={item.label}>
-              <Link className="volunteercentral_card" to={item.to}>
-                <span className="volunteercentral_circle">{item.icon}</span>
-                <span className="volunteercentral_label">{item.label}</span>
+              <Link className="volunteercentral-card" to={item.to}>
+                <span className="volunteercentral-circle">{item.icon}</span>
+                <span className="volunteercentral-label">{item.label}</span>
               </Link>
             </li>
           ))}
         </ul>
       </div>
-      {footer && <footer className="volunteercentral_footer">{footer}</footer>}
+      {footer && <footer className="volunteercentral-footer">{footer}</footer>}
     </main>
   );
 }
