@@ -7,7 +7,7 @@ const express = require("express");
 // Import validation functions from ValidationFunctions.js
 const { validateName, validateContact, validateRequestBody, validatePassword } = require("./ValidationFunctions.js");
 // Import Supabase client from SupabaseClient.js
-const { supabase } = require("./SupabaseClientB");
+const { supabase } = require("./SupabaseClientB.js");
 // Import volunteer account route from VolunteerAccounts.js
 const volunteerRoutes = require("./VolunteerAccounts");
 

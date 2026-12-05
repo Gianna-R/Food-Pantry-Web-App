@@ -8,7 +8,7 @@ const router = express.Router();
 // Import authenticateUser function from Authentication.js
 const authenticateUser = require("./Authentication");
 // Import Supabase client from SupabaseClient.js
-const { createUserClient } = require("./SupabaseClientB");
+const { createUserClient } = require("./SupabaseClientB.js");
 // Import validateRequestBody function  from ValidationFunctions.js
 const { validateRequestBody } = require("./ValidationFunctions.js");
 
