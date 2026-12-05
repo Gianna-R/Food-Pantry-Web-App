@@ -63,7 +63,7 @@ app.post("/api/accounts", validateRequestBody, async (req, res) => {
         console.log(verifyPasswordResult.error)
         return res.status(400).send("Please enter valid passwords that match.")
     }
-    // check if verifyPasswordResult matches password if they pass all other validation
+    // check that passwords match if they pass all other validation
     if (verifyPassword !== password){
         // send error message to terminal
         console.log("Passwords do not match.")
