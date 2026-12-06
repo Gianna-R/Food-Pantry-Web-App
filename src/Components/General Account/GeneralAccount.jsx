@@ -73,13 +73,8 @@ function GeneralAccount() {
     }
     //Validating if a user inputs anything in the name field that is not a uppercase or lowercase letter, an error is thrown
     //anything that is not a letter will not be accepted in the name field.
-    if (
-      !/^[a-zA-Z]+$/.test(firstName.trim()) ||
-      !/^[a-zA-Z]+$/.test(lastName.trim())
+    else if (!/^[a-zA-Z]+$/.test(firstName.trim()) || !/^[a-zA-Z]+$/.test(lastName.trim())
     ) {
-      newErrors.name = "Please enter a valid first and last name.";
-    }
-    if (!firstName.trim() || !lastName.trim()) {
       newErrors.name = "Please enter a valid first and last name.";
     }
     //Validating that the usee is only inputting a maximum of 25 characters in the first and last name field, 
@@ -88,7 +83,7 @@ function GeneralAccount() {
       newErrors.name = "Please enter a valid first and last name.";
     }
   
-    //Validating the email input to ensure that inputing an email with a "@" symbol.
+    //Validating the email input to ensure that inputing an email with a "@" and "." symbol.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = "Please enter a valid email address.";
     }
@@ -99,10 +94,11 @@ function GeneralAccount() {
         "Please provide a phone number if you prefer this form of contact.";
 
       //This validates if the phoneNum (the variable for the phone number field) is 10 numbers long (e.g. 6305678901).
-    } else if (phoneNum && phoneDigits.length < 10) {
+      //If it is less than 10 or more than 10, an error message will display telling you to input a valid phone number.
+    } else if (phoneDigits && phoneDigits.length !== 10) {
       newErrors.phone = "Please enter a valid phone number";
 
-      //This validates if the phoneDigits variable matches the phoneNum variable that utilizes regex to ensure that the user inputs a valid phone number. 
+      //This validates if the phoneDigits variable matches the phoneNum variable that utilizes regex to ensure that the user inputs a valid phone number (NO () or - are allowed). 
       // If the phoneDigits variable does not match the phoneNum variable, an error is thrown stating that the user needs to input a valid phone number.
     } else if (phoneDigits !== phoneNum) {
       newErrors.phone = "Please enter a valid phone number ";
