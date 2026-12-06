@@ -1,0 +1,505 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206151209
+Username: DESKTOP-8J505EA\Gianna
+RunAs User: DESKTOP-8J505EA\Gianna
+Configuration Name: 
+Machine: DESKTOP-8J505EA (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Gianna\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11936
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\backend\tests\TestingResults.txt
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>$PSVersionTable.PSVersion
+node --test backend/tests/Validation.test.js backend/tests/RequestBody.test.js
+
+Major  Minor  Build  Revision
+-----  -----  -----  --------
+5      1      26100  9818
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.2614
+
+
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261206151242
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206151711
+Username: DESKTOP-8J505EA\Gianna
+RunAs User: DESKTOP-8J505EA\Gianna
+Configuration Name: 
+Machine: DESKTOP-8J505EA (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Gianna\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11936
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\backend\tests\TestingResults.txt
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>.\backend\tests\TestingCommands.ps1
+.\backend\tests\TestingCommands.ps1 : File \\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web 
+App\Food-Pantry-Web-App\backend\tests\TestingCommands.ps1 cannot be loaded. The file 
+\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App\backend\tests\TestingCommands.ps1 is not 
+digitally signed. You cannot run this script on the current system. For more information about running scripts and 
+setting execution policy, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\backend\tests\TestingCommands.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+.\backend\tests\TestingCommands.ps1 : File \\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web
+App\Food-Pantry-Web-App\backend\tests\TestingCommands.ps1 cannot be loaded. The file \\wsl.localhost\Ubuntu\home\gianna\Food
+Pantry Web App\Food-Pantry-Web-App\backend\tests\TestingCommands.ps1 is not digitally signed. You cannot run this script on
+the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at
+https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\backend\tests\TestingCommands.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+]633;D;1]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>$baseUrl = "http://localhost:3000"
+
+$response = Invoke-WebRequest -Uri "$baseUrl/" -Method Get -UseBasicParsing
+
+Write-Output "Backend connection test"
+Write-Output "Expected: status 200 and Hello World!"
+Write-Output "Actual status: $($response.StatusCode)"
+Write-Output "Actual body: $($response.Content)"
+Backend connection test
+Expected: status 200 and Hello World!
+Actual status: 200
+Actual body: Hello World!
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261206151900
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206152305
+Username: DESKTOP-8J505EA\Gianna
+RunAs User: DESKTOP-8J505EA\Gianna
+Configuration Name: 
+Machine: DESKTOP-8J505EA (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Gianna\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11936
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\backend\tests\TestingResults.txt
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>$baseUrl = "http://localhost:3000"
+
+$signupBody = @{
+    firstNameInput = "Test"
+    lastNameInput = "User"
+    emailInput = "signup-test@example.invalid"
+    phoneNumberInput = ""
+    preferredSelection = "email"
+    passwordInput = "ExampleOnly1!"
+    verifyPasswordInput = "ExampleOnly2!"
+}
+
+$jsonBody = $signupBody | ConvertTo-Json
+
+try {
+    $response = Invoke-WebRequest -Uri "$baseUrl/api/accounts" -Method Post -ContentType "application/json" -Body $jsonBody -UseBasicParsing -ErrorAction Stop
+
+    $actualStatus = [int]$response.StatusCode
+    $actualBody = $response.Content
+}
+catch {
+    if ($null -eq $_.Exception.Response) {
+        throw
+    }
+
+    $actualStatus = [int]$_.Exception.Response.StatusCode
+    $actualBody = $_.ErrorDetails.Message
+}
+
+Write-Output "Mismatched passwords test"
+Write-Output "Expected: 400 and Passwords do not match."
+Write-Output "Actual status: $actualStatus"
+Write-Output "Actual body: $actualBody"
+
+if ($actualStatus -eq 400 -and $actualBody -eq "Passwords do not match.") {
+    Write-Output "PASS"
+}
+else {
+    Write-Output "FAIL"
+}
+PS>TerminatingError(Invoke-WebRequest): "Passwords do not match."
+Mismatched passwords test
+Expected: 400 and Passwords do not match.
+Actual status: 400
+Actual body: Passwords do not match.
+PASS
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261206152327
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206164611
+Username: DESKTOP-8J505EA\Gianna
+RunAs User: DESKTOP-8J505EA\Gianna
+Configuration Name: 
+Machine: DESKTOP-8J505EA (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Gianna\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11936
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\backend\tests\TestingResults.txt
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>$baseUrl = "http://localhost:3000"
+
+$signupBody = @{
+    firstNameInput = "Test"
+    lastNameInput = "User"
+    emailInput = "signup-test@example.invalid"
+    phoneNumberInput = ""
+    preferredSelection = "email"
+    passwordInput = "ExampleOnly1!"
+}
+
+$jsonBody = $signupBody | ConvertTo-Json
+
+try {
+    $response = Invoke-WebRequest -Uri "$baseUrl/api/accounts" -Method Post -ContentType "application/json" -Body $jsonBody -UseBasicParsing -ErrorAction Stop
+
+    $actualStatus = [int]$response.StatusCode
+    $actualBody = $response.Content
+}
+catch {
+    if ($null -eq $_.Exception.Response) {
+        throw
+    }
+
+    $actualStatus = [int]$_.Exception.Response.StatusCode
+    $actualBody = $_.ErrorDetails.Message
+}
+
+Write-Output "Missing password confirmation test"
+Write-Output "Expected: 400 and Please enter valid passwords that match."
+Write-Output "Actual status: $actualStatus"
+Write-Output "Actual body: $actualBody"
+
+if ($actualStatus -eq 400 -and $actualBody -eq "Please enter valid passwords that match.") {
+    Write-Output "PASS"
+}
+else {
+    Write-Output "FAIL"
+}
+PS>TerminatingError(Invoke-WebRequest): "Please enter valid passwords that match."
+Missing password confirmation test
+Expected: 400 and Please enter valid passwords that match.
+Actual status: 400
+Actual body: Please enter valid passwords that match.
+PASS
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261206164630
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261206165456
+Username: DESKTOP-8J505EA\Gianna
+RunAs User: DESKTOP-8J505EA\Gianna
+Configuration Name: 
+Machine: DESKTOP-8J505EA (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Gianna\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11936
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\backend\tests\TestingResults.txt
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS># test data for remaining password and email validation
+$testCases = @(
+    @{
+        testName = "Invalid first password test"
+        field = "passwordInput"
+        value = "short"
+        expectedBody = "Please enter a valid password."
+    },
+    @{
+        testName = "Invalid password confirmation test"
+        field = "verifyPasswordInput"
+        value = "short"
+        expectedBody = "Please enter valid passwords that match."
+    },
+    @{
+        testName = "Missing email test"
+        field = "emailInput"
+        removeField = $true
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Null email test"
+        field = "emailInput"
+        value = $null
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Numeric email test"
+        field = "emailInput"
+        value = 123
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Empty email test"
+        field = "emailInput"
+        value = ""
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Spaces only email test"
+        field = "emailInput"
+        value = "   "
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Email over 100 characters test"
+        field = "emailInput"
+        value = ("a" * 89) + "@example.com"
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Email without an at sign test"
+        field = "emailInput"
+        value = "invalid-email"
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Email without a domain dot test"
+        field = "emailInput"
+        value = "test@example"
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Email with an internal space test"
+        field = "emailInput"
+        value = "test user@example.invalid"
+        expectedBody = "Please enter a valid email address."
+    },
+    @{
+        testName = "Email with multiple at signs test"
+        field = "emailInput"
+        value = "test@@example.invalid"
+        expectedBody = "Please enter a valid email address."
+    }
+)
+
+# create counters for the testing summary
+$passedTests = 0
+$failedTests = 0
+
+# run each test case
+foreach ($testCase in $testCases) {
+
+    # create fresh signup data for each test
+    $signupBody = @{
+        firstNameInput = "Test"
+        lastNameInput = "User"
+        emailInput = "signup-test@example.invalid"
+        phoneNumberInput = ""
+        preferredSelection = "email"
+        passwordInput = "ExampleOnly1!"
+        verifyPasswordInput = "ExampleOnly1!"
+    }
+
+    # remove the field for a missing field test or replace its value
+    if ($testCase.removeField -eq $true) {
+        $signupBody.Remove($testCase.field)
+    }
+    else {
+        $signupBody[$testCase.field] = $testCase.value
+    }
+
+    # convert the PowerShell hashtable into JSON for Express
+    $jsonBody = $signupBody | ConvertTo-Json
+
+    # clear the previous response values
+    $actualStatus = $null
+    $actualBody = $null
+
+    # send the request and capture its response
+    try {
+        $response = Invoke-WebRequest -Uri "$baseUrl/api/accounts" -Method Post -ContentType "application/json" -Body $jsonBody -UseBasicParsing -ErrorAction Stop
+
+        $actualStatus = [int]$response.StatusCode
+        $actualBody = $response.Content
+    }
+    catch {
+        # stop if there was no HTTP response
+        if ($null -eq $_.Exception.Response) {
+            throw
+        }
+
+        $actualStatus = [int]$_.Exception.Response.StatusCode
+        $actualBody = $_.ErrorDetails.Message
+    }
+
+    # check both the status and the message
+    Write-Output ""
+    Write-Output $testCase.testName
+    Write-Output "Expected: 400 and $($testCase.expectedBody)"
+    Write-Output "Actual status: $actualStatus"
+    Write-Output "Actual body: $actualBody"
+
+    if ($actualStatus -eq 400 -and $actualBody -eq $testCase.expectedBody) {
+        Write-Output "PASS"
+        $passedTests++
+    }
+    else {
+        Write-Output "FAIL"
+        $failedTests++
+    }
+}
+
+# display the results for this batch of tests
+Write-Output ""
+Write-Output "Signup validation batch results"
+Write-Output "Total tests: $($testCases.Count)"
+Write-Output "Passed: $passedTests"
+Write-Output "Failed: $failedTests"
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid password."
+
+Invalid first password test
+Expected: 400 and Please enter a valid password.
+Actual status: 400
+Actual body: Please enter a valid password.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter valid passwords that match."
+
+Invalid password confirmation test
+Expected: 400 and Please enter valid passwords that match.
+Actual status: 400
+Actual body: Please enter valid passwords that match.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Missing email test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Null email test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Numeric email test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Empty email test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Spaces only email test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Email over 100 characters test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Email without an at sign test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Email without a domain dot test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Email with an internal space test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+PS>TerminatingError(Invoke-WebRequest): "Please enter a valid email address."
+
+Email with multiple at signs test
+Expected: 400 and Please enter a valid email address.
+Actual status: 400
+Actual body: Please enter a valid email address.
+PASS
+
+Signup validation batch results
+Total tests: 12
+Passed: 12
+Failed: 0
+]633;D;0]633;A]633;P;Cwd=\x5c\x5cwsl.localhost\x5cUbuntu\x5chome\x5cgianna\x5cFood Pantry Web App\x5cFood-Pantry-Web-AppPS Microsoft.PowerShell.Core\FileSystem::\\wsl.localhost\Ubuntu\home\gianna\Food Pantry Web App\Food-Pantry-Web-App> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261206165528
+**********************
