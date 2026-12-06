@@ -1,0 +1,194 @@
+.signup{
+    max-width: 440px;
+    margin: 32px auto;
+    padding: 32px 28px 36px;
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #1d1d1f;
+    box-sizing: border-box;
+}
+.signup *,
+.signup *::before,
+.signup *::after {
+    box-sizing: border-box;
+}
+.signup-header{
+    text-align: center;
+    margin-bottom: 28px;
+}
+.signup-header h1{
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.signup-subtitle{
+    margin: 2px 0 0;
+    font-size:1.1rem;
+}
+.signup-required-note{
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-style: italic;
+    color: #6b6b70;
+}
+.signup-form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.signup-form fieldset{
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.signup-form legend{
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+}
+.signup-form legend + * {
+    clear: both;
+}
+.question{
+    display: block;
+    margin: 0;
+    font-size: 1.1rem;
+}
+.question > span:first-child{
+    display: block;
+    margin-bottom: 6px;
+}
+.required{
+    color: #b3261e;
+    margin-left: 2px;
+}
+.signup-form input[type="text"],
+.signup-form input[type="email"],
+.signup-form input[type="tel"],
+.signup-form input[type="password"]{
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 1rem;
+    color: #1d1d1f;
+    background: #d9d9d9;
+    border: 2px solid transparent;
+    border-radius: 0;
+}
+.signup-form input::placeholder{
+    color: #4d4d52;
+}
+.signup-form input[aria-invalid="true"]{
+    border-color: #b3261e;
+}
+.signup-form input:focus-visible,
+.createacc-button:focus-visible{
+    outline: 3px solid #1d1d1f;
+    outline-offset: 2px;
+}
+.name-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.contact-options{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.contact-options .radio{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+.contact-options input[type="radio"]{
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    background: #d9d9d9;
+    border: 2px solid #d9d9d9;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.contact-options input[type="radio"]:checked{
+    background: #1d1d1f;
+    box-shadow: inset 0 0 0 4px #d9d9d9;
+    border-color: #1d1d1f;
+}
+.contact-options input[type="radio"]:focus-visible{
+    outline: 3px solid #1d1d1f;
+    outline-offset: 2px;
+}
+.error{
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #b3261e;
+}
+.password-req{
+    font-size: 0.85rem;
+}
+.password-req p{
+    margin: 0 0 4px;
+}
+.password-req ul{
+    margin: 0;
+    padding-left: 22px;
+    list-style: disc;
+}
+.password-req li{
+    margin: 2px 0;
+    color: #4d4d52;
+}
+.password-req li.met{
+    color: #2f7d4f;
+    font-weight: 600;
+}
+.createacc-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height:46px;
+    margin: 8px auto 0;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 1rem;
+    color: #1d1d1f;
+    text-decoration: none;
+    background: #d9d9d9;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+.createacc-button:hover:not(:disabled){
+    background: #c4c4c4;
+}
+.createacc-button:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+@media (max-width: 420px){
+    .signup{
+        margin: 0 auto;
+        padding: 24px 16px 28px;
+        border-left: 0;
+        border-right: 0;
+    }
+    .name-row{
+        grid-template-columns:1fr;
+    }
+}
+
+    

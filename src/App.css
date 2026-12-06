@@ -1,0 +1,16 @@
+
+.page-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.page-navigation a {
+  color: #1d1d1f;
+}
+
+.page-navigation a[aria-current="page"] {
+  font-weight: 700;
+}

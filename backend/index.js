@@ -7,14 +7,18 @@ const express = require("express");
 // Import validation functions from ValidationFunctions.js
 const { validateName, validateContact, validateRequestBody, validatePassword } = require("./ValidationFunctions.js");
 // Import Supabase client from SupabaseClient.js
-const { supabase } = require("./SupabaseClientB.js");
+const { supabase } = require("./SupabaseClientB");
 // Import volunteer account route from VolunteerAccounts.js
 const volunteerRoutes = require("./VolunteerAccounts");
-
+const cors = require("cors");
 //Create application using express
 const app = express();
 //Set the port to listen on
 const port = 3000;
+// Replace with your frontend URL
+app.use(cors({
+    origin: "http://localhost:5173",
+}))
 //Prepare express to read the general account data from the front end
 app.use(express.json());
 // Use the volunteer account route for any requests to /volunteer

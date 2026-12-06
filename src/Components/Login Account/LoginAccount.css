@@ -1,0 +1,130 @@
+.login {
+  --lg-bg: #fff;
+  --lg-control: #d9d9d9;
+  --lg-ink: #1e1e1e;
+  --lg-muted: #6b6b70;
+  --lg-border: #dcdcdc;
+  --lg-error: #b3261e;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--lg-bg);
+  color: var(--lg-ink);
+  border: 1px solid var(--lg-border);
+  font-family:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+}
+.login *,
+.login *::before,
+.login *::after {
+  box-sizing: border-box;
+}
+.login-header,
+.login-footer {
+  padding: 8px 0;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+.login-header {
+  border-bottom: 1px solid var(--lg-border);
+}
+.login-footer {
+  border-top: 1px solid var(--lg-border);
+}
+
+.login-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 42px 36px;
+}
+.login-title {
+  margin: 32px 0 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.login-subtitle {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--lg-muted);
+  text-align: center;
+}
+.login-signup {
+  margin: 28px 0 0;
+}
+.login-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.login-field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+.login-field label {
+  margin-bottom: 8px;
+}
+.login-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--lg-control);
+  color: #000;
+  font: inherit;
+}
+.login-submit {
+  align-self: flex-start;
+  margin-top: 32px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--lg-control);
+  color: var(--lg-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.login .login-error {
+  margin: 6px 0 0;
+  color: var(--lg-error);
+  font-size: 0.85rem;
+  font-weight: 450;
+}
+.login-input[aria-invalid="true"] {
+  outline: 2px solid var(--lg-error);
+}
+.login :focus-visible {
+  outline: 3px solid #1d1d1f;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .login {
+    font-size: 16px;
+    width: auto;
+    
+  }
+  .login-title {
+    font-size: 32px;
+  }
+  .login-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
