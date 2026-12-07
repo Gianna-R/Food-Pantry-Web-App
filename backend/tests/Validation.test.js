@@ -1,5 +1,6 @@
 // Test the applications field validation functions that are in ValidationFunctions.js
-// use command to run only this test file: node --test tests/Validation.test.js
+// use this command to run this file while in the root folder> node --test backend/tests/Validation.test.js
+// test blocks with comment (change next semester) signify what we want to change next semester
 
 // import Nodes tool for defining tests
 const test = require("node:test");
@@ -390,6 +391,274 @@ test("Preserves surround spaces in a valid password", () => {
 
     // define object we expect it to return
     const expectedResult = { value: " Gianna123! " };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// Testing for validateContact function
+// test if a valid phone number is accepted when phone is the preferred selection
+test("Accepts a valid phone number is accepted when phone is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "8159997666");
+
+    // define object we expect it to return 
+    const expectedResult = {
+        preferredSelection: "phone",
+        phoneNumber: "8159997666"
+    };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if trims surrounding spaces in phone number
+test("Trim surrounding spaces in phone number", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", " 8159997666 ");
+
+    // define object we expect it to return 
+    const expectedResult = {
+        preferredSelection: "phone",
+        phoneNumber: "8159997666"
+    };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it requires a phone number when phone is the preferred selection
+test("Requires a phone number when phone is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "");
+
+    // define object we expect it to return 
+    const expectedResult = { error: "Phone number is required if preferred contact selection is 'phone'." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number made of only spaces when phone is the preferred selection
+test("Rejects a phone number made of only spaces when phone is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", " ");
+
+    // define object we expect it to return 
+    const expectedResult = { error: "Phone number is required if preferred contact selection is 'phone'." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects null phone number when phone is the preferred selection
+test("Rejects a null phone number when phone is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", null);
+
+    // define object we expect it to return 
+    const expectedResult = { error: "Phone number is required if preferred contact selection is 'phone'." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a missing phone number when phone is the preferred selection
+test("Rejects a missing phone number when phone is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", undefined);
+
+    // define object we expect it to return 
+    const expectedResult = { error: "Phone number is required if preferred contact selection is 'phone'." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it allows a blank phone number when email is the preferred selection
+test("Accepts a blank phone number when email is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("email", "");
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "email", phoneNumber: "" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it treats phone number spaces as blank when email is the preferred selection
+test("Treats phone number spaces as blank when email is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("email", " ");
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "email", phoneNumber: "" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it accepts valid phone number when email is the preferred selection
+test("Accepts a valid phone number when email is the preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("email", "8159997666");
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "email", phoneNumber: "8159997666" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it allows both fields to be blank
+test("Accepts both fields when they're both blank", () => {
+    
+    // call function with test input
+    const result = validateContact("", "");
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "", phoneNumber: "" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it converts null fields to blank
+test("Converts null fields to blank", () => {
+    
+    // call function with test input
+    const result = validateContact(null, null);
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "", phoneNumber: "" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it converts missing fields to blank
+test("Converts missing fields to blank", () => {
+    
+    // call function with test input
+    const result = validateContact(undefined, undefined);
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "", phoneNumber: "" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it accepts a phone number without a preferred selection
+test("Accepts phone number without preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("", "8159997666");
+
+    // define object we expect it to return 
+    const expectedResult = { preferredSelection: "", phoneNumber: "8159997666" }
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects an invalid preferred selection
+test("Rejects an invalid preferred selection", () => {
+    
+    // call function with test input
+    const result = validateContact("text", "8159997666");
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Preferred contact selection must be either blank, 'email', or 'phone'." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number as a number type
+test("Rejects a phone number as a number type", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", 8159997666);
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Phone number must be a string." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number with exactly nine digits
+test("Rejects a phone number with exactly nine digits", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "815999766");
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Phone number must contain exactly 10 digits." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number with exactly eleven digits
+test("Rejects a phone number with exactly eleven digits", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "81599976666");
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Phone number must contain exactly 10 digits." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number with a letter in it
+test("Rejects a phone number with a letter in it", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "815999766G");
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Phone number must contain only digits." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it rejects a phone number with hyphens letter in it
+// (change next semester)
+test("Rejects a phone number with hyphens in it", () => {
+    
+    // call function with test input
+    const result = validateContact("phone", "815-999-7666");
+
+    // define object we expect it to return 
+    const expectedResult = 	{ error: "Phone number must contain only digits." };
+
+    // compare actual and expected results
+    assert.deepStrictEqual(result, expectedResult);
+});
+
+// test if it validates a phone number when the preferred selection is email
+test("Validates a phone number when preferred selection is email", () => {
+    
+    // call function with test input
+    const result = validateContact("email", "815");
+
+    // define object we expect it to return 
+    const expectedResult = { error: "Phone number must contain exactly 10 digits." };
 
     // compare actual and expected results
     assert.deepStrictEqual(result, expectedResult);
